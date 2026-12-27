@@ -53,3 +53,7 @@ tectonic main.tex
 ```
 
 The checksum list covers the six other files, including the hidden Zenodo metadata file. The bibliography is part of the LaTeX source.
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `gm039-syzygy-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (88 audited unconditional arithmetic, Smith, Koszul, nodal, chain, ribbon, strand, and no-limit root declarations; see `SCOPE.md` inside the archive). Note that `flag_split` holds for arbitrary families while `evaluate_flag` assumes `FlagEuler`, and the algebraic-geometric transfer remains outside the Lean kernel.
