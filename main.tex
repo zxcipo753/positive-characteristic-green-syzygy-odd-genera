@@ -1,0 +1,1403 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The arithmetic of the middle canonical syzygy in odd genus},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Green's conjecture for canonical curves in positive characteristic}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Cliff}{Cliff}
+\DeclareMathOperator{\gon}{gon}
+\DeclareMathOperator{\coker}{coker}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\setlength{\skip\footins}{13pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{The arithmetic of the middle canonical syzygy\\ in odd genus}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(g=2k+1\ge 5\) and let \(p\) be prime. We determine the support of
+\(K_{k,1}(C,\omega_C)\) on the moduli space of smooth curves in characteristic
+\(p\). If the prime-to-\(p\) part of \(k\) is less than \(p\), the support
+is the locus of curves with a pencil of degree at most \(k+1\).
+Otherwise it is the entire space. The first genus in which the generic
+Green vanishing fails is \(2p+3\). We compute the vertical multiplicity
+of the syzygy divisor by evaluating an integral Koszul determinant on a
+Grassmannian. A rational nodal curve realizes this determinant and excludes
+every horizontal component through the test point. The same method yields
+a positive-characteristic linear growth criterion.
+\end{abstract}
+
+\section{The support of the middle syzygy}
+
+In genus nine the nodal construction of Section~4 gives six middle
+syzygies in characteristic three and none in characteristic two.
+Smoothing proves generic vanishing in characteristic two. In characteristic
+three it gives only an upper bound of six. We show that a syzygy survives
+by determining which components of the syzygy divisor pass through the
+nodal curve.
+
+We work over algebraically closed fields in geometric statements. Curves
+are connected and projective. A pencil consists of a line bundle and a
+two-dimensional space of sections. We allow base points, which can be
+removed when the degree is bounded above. For a smooth or integral nodal
+curve \(C\) set \(V=H^0(C,\omega_C)\) and \(R_j=H^0(C,\omega_C^j)\).
+Write \(K_{i,j}=K_{i,j}(C,\omega_C)\) for the middle homology of
+\[
+ \bigwedge^{i+1} V\otimes R_{j-1}\longrightarrow
+ \bigwedge^i V\otimes R_j\longrightarrow
+ \bigwedge^{i-1} V\otimes R_{j+1}.
+\]
+The term removing the \(a\)-th factor multiplies by it with sign \((-1)^{a-1}\).
+
+For \(g=2k+1=2q+3\), the \emph{digit condition} on \(q\ge0\) at \(p\) is
+\begin{equation}\label{eq:1}
+ k=q+1=bp^a,\qquad a\ge 0,\quad 1\le b<p .
+\end{equation}
+
+\begin{theorem}\label{thm:1}
+Let \(g=2q+3\ge3\) and work in characteristic \(p>0\).
+If \eqref{eq:1} holds, then \(K_{k,1}=0\) for a general smooth curve of genus \(g\).
+For \(g\ge5\) the support on smooth curves is given set-theoretically by
+\[
+ \{[C]:K_{k,1}(C,\omega_C)\ne0\}
+ =
+ \begin{cases}
+  \{[C]:\gon(C)\le k+1\} & \text{if \eqref{eq:1} holds},\\
+  \mathcal M_g & \text{if \eqref{eq:1} fails}.
+ \end{cases}
+\]
+\end{theorem}
+
+Equivalently, the generic vanishing holds precisely when every entry in
+row \(q\) of Pascal's triangle is a unit modulo \(p\).
+For \(p=2\) the good odd genera are \(2^{a+1}+1\), and for \(p=3\)
+they are \(2\cdot 3^a+1\) and \(4\cdot 3^a+1\), with \(a\ge0\).
+In genus thirteen the vanishing holds at \(3\) but fails at \(2\) and \(5\).
+
+\subsection{Relation to Green's conjecture}
+For a smooth curve of Clifford index \(c\), Green's conjecture predicts
+\(K_{i,1}=0\) for \(i\ge g-1-c\). The test on a general curve is
+\(K_{h,1}=0\) for \(h=\lfloor g/2\rfloor\). Canonical duality pairs
+\(K_{h,1}\) with \(K_{\lceil g/2\rceil-2,2}\) up to a constant line.
+In odd genus a pencil of degree at most \(k+1\) forces \(c\le k-1\)
+when \(g\ge5\). Thus failure of \eqref{eq:1} contradicts the prediction for
+every curve of maximal Clifford index. At lower Clifford index the middle
+group may lie outside the predicted vanishing range.
+
+Vanishing in the linear strand propagates to higher indices. Indeed
+\(K_{i,0}=0\) for \(i>0\) because exterior comultiplication is split
+injective on a basis. In a minimal graded free resolution of the section
+ring over \(\operatorname{Sym}V\), the least possible degree at step
+\(i>0\) is therefore \(i+1\). If this degree is absent, a generator
+of degree \(i+2\) at step \(i+1\) would have zero differential by
+minimality, contradicting exactness and minimality at that step.
+
+For completeness, the general curve has Clifford index
+\(\lfloor(g-1)/2\rfloor\). For a contributing bundle \(L\) put
+\(a=h^0(L)\), \(b=h^0(\omega_C L^{-1})\). Gieseker--Petri in arbitrary
+characteristic \cite[Theorem~1.1]{Fe} gives \(ab\le g\). Since
+\(a,b\ge2\), we have \(2(a+b)-4\le ab\), and Riemann--Roch gives
+\(g+1-a-b\ge\lfloor(g-1)/2\rfloor\). The opposite bound follows
+from the existence of a pencil of degree at most \(\lfloor(g+3)/2\rfloor\),
+with the usual low-genus convention.
+
+\begin{corollary}\label{thm:2}
+For every prime \(p\), the generic prediction holds for \(3\le g\le2p+2\)
+and fails at \(g=2p+3\). No uniform sufficient bound of the form
+\(p\ge c g+o(g)\) can hold with \(c<1/2\).
+\end{corollary}
+\begin{proof}
+If \(g=2q+3\le2p+2\), then \(q<p\). If \(g=2h\le2p+2\),
+then \(h-2<p\), so Proposition~\ref{thm:9} applies. These positive cases also
+follow from \cite[Theorem~1.5]{RS}. At \(q=p\) the coefficient
+\(\binom p1\) vanishes modulo \(p\). Along these failures
+\(p/(2p+3)\to 1/2\).
+
+\end{proof}
+
+The exceptional set in odd genus is
+\begin{equation}\label{eq:2}
+ \mathcal B_g=\{p\text{ prime}:p\le q,\ (q+1)/p^{v_p(q+1)}\ge p\}.
+\end{equation}
+Let \(p_{\min}(g)\) be the least integer \(P\ge2\) such that all primes
+\(p\ge P\) give generic vanishing. For \(q=0,1\) it is 2. For
+\(q\ge2\), let \(P_q\) be the largest prime at most \(q\). Then
+\[
+ p_{\min}(2q+3)=P_q+1.
+\]
+Indeed, Bertrand's postulate applied to \(\lfloor(q+1)/2\rfloor\)
+gives \(P_q>(q+1)/2\) for \(q\ge3\), and this also holds for \(q=2\).
+Thus \(P_q<q+1<2P_q\), so \(P_q\) belongs to \(\mathcal B_g\).
+
+\subsection{Previous results and the role of specialization}
+Aprodu, Farkas, Papadima, Raicu and Weyman
+\cite[Theorems~1.2 and 5.2--5.4, \S5.9]{AFPRW} used the tangent
+surface to prove generic vanishing for \(p\ge(g+2)/2\).
+Raicu and Sam \cite{RS} obtained the bound
+\(p\ge\lfloor(g-1)/2\rfloor\) using K3 carpets. The experiments of
+Eisenbud and Schreyer \cite[Remark~5.2]{ES} and Bopp and Schreyer
+\cite[Table~1 and Remark~2.1]{BS} distinguish extra syzygies on examples
+from failure at the generic point. Formula \eqref{eq:2} recovers precisely the
+odd-genus exceptions in the latter table through genus fifteen.
+The proposed generic dimensions are a separate question.
+
+Farkas \cite[Question~5.5]{F} asks which small characteristics cause
+failure and how this relates to Koszul modules. For \(n=3+p^a\),
+Raicu and VandeBogert \cite[Theorem~7.1]{RV} already give nonvanishing
+in degree \(2n-8\) for the modules considered here, hence also in
+degree \(n-3\) when \(n\ge5\). Passing from such a module to all
+smooth curves requires a geometric argument. We retain the vertical
+multiplicity in an integral determinant calculation, building on the
+characteristic-zero comparison of divisors in
+\cite[\S3]{AFRW} and \cite[\S2.4]{F}.
+
+Our test curve comes from Fedorchuk's dilation of a nodal projective
+line \cite[\S\S4--5]{Fe}, building on Park's secant construction
+\cite[\S3]{P}. Fedorchuk proves Green vanishing there in characteristic
+zero. We compare the linear strand with an explicit kernel over the
+residue field and over every truncated unramified valuation ring.
+The distinction between models matters even for generic vanishing.
+At \(g=2p^a+1\) with \(a\ge2\) the tangent surface has an extra
+syzygy by \cite{AFPRW}, while the dilation curve has none. Both adjacent
+even genera also have generic vanishing by Proposition~\ref{thm:9}.
+
+The decisive point is to exclude a horizontal zero of the determinant.
+In \(\mathbb Z_{(p)}[x]_{(p,x)}\), for instance, \(x+p\) has valuation
+one along the lift \(x=0\), although \(p\) does not divide \(x+p\).
+We use the characteristic-zero description of the syzygy divisor on
+smooth curves to turn the analogous question into a problem about limits
+of pencils. Lemma~\ref{thm:7} rules out every such limit at our nodal curve.
+
+For a special curve the middle group alone need not decide Green's
+conjecture. Theorem~\ref{thm:10} treats curves satisfying a linear
+growth hypothesis. The genus-ten examples of Aprodu, Farkas and Park
+\cite[Theorem~1.1]{AFP} illustrate the role of this hypothesis.
+
+\section{An integral Koszul determinant}
+
+We first compute a determinant that depends only on the linear system.
+For a base-point-free system on a Grassmannian, the sheaf Koszul
+complex of its generating sections is exact. After taking cohomology, two adjacent columns
+produce a square matrix. The other columns measure the failure of the
+natural map from divided powers to symmetric powers to be an isomorphism
+over the base ring.
+
+For a free module \(U\) of rank \(n=q+3\), take \(m=2n-3\) and a rank \(m\) direct
+summand \(W\subset\bigwedge^2 U\). Write \(S^a\) for symmetric powers, \(D^a\) for
+divided powers. Consider the map
+\begin{equation}\label{eq:3}
+\begin{aligned}
+ \Phi_{W,e}\colon W\otimes S^e U &\longrightarrow
+ L_e=\ker\big(U\otimes S^{e+1}U\longrightarrow S^{e+2}U\big),\\
+ (u\wedge v)f &\longmapsto u\otimes vf-v\otimes uf .
+\end{aligned}
+\end{equation}
+The cokernel is the degree \(e\) piece of the Koszul module.
+At \(e=q=n-3\) the map to \(L_q\) is square, since
+\[
+ n\binom{n+q}{q+1}-\binom{n+q+1}{q+2}=m\binom{n+q-1}{q}.
+\]
+To split multiplication onto \(S^{q+2}U\), choose an ordered basis and
+separate the first letter of each monomial. Thus \(L_q\) is free and
+its formation commutes with base change.
+
+Let \(A\) be an unramified discrete valuation ring of mixed characteristic \((0,p)\),
+with uniformizer \(p\). Suppose the special fiber of the linear system \(W\) has no
+base point on the Grassmannian of rank-two quotients of \(U\), geometrically.
+Equivalently the annihilator of \(W\) contains no nonzero decomposable bivector after
+extending the residue field. The base locus over \(A\) is empty by properness.
+
+\begin{theorem}\label{thm:3}
+Under these assumptions \(\Phi_{W,q}\) is invertible over the fraction field.
+Its determinant has valuation
+\begin{equation}\label{eq:4}
+\begin{split}
+ L(q,p)=v_p(\det\Phi_{W,q})&=\sum_{j=1}^{s} B_j
+        \left(v_p\binom qj-v_p\binom q{j-1}\right),\\
+ s&=\lfloor q/2\rfloor,\qquad
+ B_j=\frac{q-2j+1}{q+2}\binom{2j}{j-1}\binom{2q+2-2j}{q-j}.
+\end{split}
+\end{equation}
+For \(s\ge1\), \(B_1>\cdots>B_s>0\). In particular the residue map is invertible
+precisely under \eqref{eq:1}. The same test applies to every base-point-free \(W\)
+over an algebraically closed field of characteristic \(p\), by lifting a basis to its
+Witt ring.
+\end{theorem}
+
+\begin{proof}
+Set \(G=\operatorname{Gr}(2,U)\) in the
+quotient convention, with quotient \(Q\) and \(\mathcal O_G(1)=\det Q\). Put
+\(F_a(t)=S^a Q\otimes(\det Q)^t\). On the flag \(U\twoheadrightarrow
+Q\twoheadrightarrow H\), let \(J=\ker(Q\to H)\), where \(H,J\) are lines. Over \(G\)
+the line bundle \(H^{a+t}J^t\) has direct image \(F_a(t)\) and no higher images for
+\(a\ge0\). Over \(\mathbb P(U)\) of quotient lines \(H\), the same flag is the
+projective bundle of quotient lines \(J\) of \(M=\ker(U\to H)\).
+
+It follows by the cohomology of projective space that \(F_a(t)\) is acyclic for
+\(-(n-2)\le t\le-1\), over the ring as well as over a field. For \(t=0\) its
+cohomology is \(S^a U\) in degree zero. For \(t=1\) the sequence for \(M\) twisted by
+\(H^{a+1}\) gives \(L_a\) in degree zero and nothing else. Under these identifications
+the map induced by a Pl\"ucker section \(u\wedge v\) is \eqref{eq:3} up to one common
+sign, by contracting with the quotient to \(H\).
+
+For \(t\ge0\), put \(s_b=\binom{n+b-1}{b}\) for \(b\ge0\), \(s_{-1}=0\). Over the
+residue field the Euler characteristic is
+\begin{equation}\label{eq:5}
+ D(a,t)=s_{a+t}s_t-s_{a+t+1}s_{t-1}.
+\end{equation}
+Indeed the second projection gives \(H^{a+t}S^t M\), and the filtration of \(S^t U\)
+by the subbundle \(M\) gives \([S^t M]=[S^t U]-[H\otimes S^{t-1}U]\) in the
+Grothendieck group. This calculation does not require symmetric powers to split.
+
+\emph{Torsion in the other columns.} Resolve zero by the exact Koszul complex of the
+base-point-free system \(W\), tensored by \(F_q(1)\). Column \(-i\) is \(\bigwedge^i
+W\otimes F_q(1-i)\), \(0\le i\le m\). Columns \(0,-1\) give \eqref{eq:3} and columns
+\(-2\) through \(-(n-1)\) are acyclic. For \(i=m-h\), \(0\le h\le n-3=q\), relative
+Serre duality and \(\omega_G=\mathcal O_G(-n)\) up to a constant line give the dual
+bundle
+\begin{equation}\label{eq:6}
+        F_q(1-i)^\vee\otimes\omega_G
+           \simeq D^q Q(-1-h)
+\end{equation}
+up to a constant line. Here \(Q^\vee=Q\otimes(\det Q)^{-1}\). The dimension of the
+Grassmannian fibers is \(2n-4\), even.
+
+Use the natural inclusion of symmetric tensors followed by the quotient to coinvariants
+\begin{equation}\label{eq:7}
+               0\longrightarrow D^q Q\longrightarrow S^q Q
+                  \longrightarrow T\longrightarrow0.
+\end{equation}
+In a two-element frame the diagonal entries are \(\binom qj\), without factorial
+denominators. The map is injective over \(A\) because the entries are nonzero
+divisors. It can acquire a kernel on the special fiber. Thus \(T\) is torsion, and the
+middle bundle after twisting by \(-1-h\) is acyclic. All columns with \(i\ge n\) are
+acyclic rationally. This proves invertibility over the fraction field.
+
+For a complex with finite-length cohomology let \(\chi_\ell\) mean its alternating sum
+of lengths. A derived \(A\)-dual changes the sign of \(\chi_\ell\), since
+finite-length modules over a DVR have only \(\operatorname{Ext}^1(-,A)\), of the same
+length. The even shift in Serre duality preserves the sign. Sequence \eqref{eq:7}
+contributes a second minus sign. Consequently
+\[
+             \chi_\ell(F_q(1-i))=\chi_\ell(T(-1-h)).
+\]
+The two rightmost columns form a subcomplex. Its cohomology after derived global
+sections is the cokernel of \eqref{eq:3} in degree zero, of length \(L(q,p)\). The quotient has torsion
+cohomology column by column, and its column at \(i=m-h\) has sign \((-1)^{m-h}\). The
+full complex has Euler characteristic zero. Since \(m\) is odd, additivity gives
+\begin{equation}\label{eq:8}
+              L(q,p)=\sum_{h=0}^{q}(-1)^h\binom mh\chi_\ell(T(-1-h)).
+\end{equation}
+This step computes a length, without any degeneration assumption on a spectral sequence.
+
+\emph{Counting the weights.} Put \(a_j=v_p\binom qj\). Pull \eqref{eq:7} to the flag.
+The filtration by the number \(j\) of factors from \(J\) is preserved, with the
+indicated diagonal scalars on the line quotients. Injectivity on each graded piece
+makes the cokernel filtration exact on graded pieces, as is also seen by locally
+splitting \(Q\). Thus the contribution of the line \(H^{q-j}J^j\) equals \(a_j\) times
+its residue-field Euler characteristic, with the same twist. Pullback preserves
+cohomology here because the flag over \(G\) is a projective line bundle. Since
+\(a_j=a_{q-j}\) and \(a_0=0\), the weight sum is a sum of intervals \(j,\ldots,q-j\)
+with coefficients \(a_j-a_{j-1}\). Each interval is exactly the filtration of
+\(S^{q-2j}Q(j)\). Hence
+\[
+ \chi_\ell(T(-1-h))=\sum_{j=1}^s(a_j-a_{j-1})
+                       \chi(F_{q-2j}(j-1-h)_{\mathbb F}),
+\]
+where \(\mathbb F\) denotes the residue field. Negative twists here are all in the
+acyclic interval. This proves \eqref{eq:4} with
+\begin{equation}\label{eq:9}
+              B_j=\sum_{h=0}^{j-1}(-1)^h\binom mh D(q-2j,j-1-h).
+\end{equation}
+
+\emph{Evaluation and strict monotonicity.} For completeness write
+\((c)_t=c(c+1)\cdots(c+t-1)\). Substituting \eqref{eq:5} gives
+\[
+ D(a,t)=s_a\frac{(n+a)_t(n-1)_t}{(a+2)_t\,t!}.
+\]
+Multiplying its generating series by \((1-z)^{2n-3}\) changes the two upper parameters
+to \(2-n,a+3-n\), leaving the lower parameter \(a+2\). To see this formally, the
+normalized series with upper parameters \(u,v\) and lower \(w\) is the unique series
+\(Y(0)=1\) solving
+\(z(1-z)Y''+[w-(u+v+1)z]Y'-uvY=0\), by coefficient comparison over \(\mathbb Q\).
+Substituting \(Y=(1-z)^{w-u-v}Z\) gives the equation with upper parameters
+\(w-u,w-v\). All series calculations here are rational identities for integers prior
+to taking valuations.
+
+With \(a=q-2j,\ t=j-1\), the resulting coefficient is
+\[
+ s_a\binom{n-2}{t}\binom{n-3-a}{t}\Big/\binom{a+t+1}{t},
+\]
+which simplifies to \eqref{eq:4}. For \(1\le j<s\), set \(f(x)=(2x+1)(x+1)/(x(x+2))\). Cancellation gives
+\[
+ \frac{B_{j+1}}{B_j}
+   =\frac{q-2j-1}{q-2j+1}\frac{f(j)}{f(q-j)}<1.
+\]
+Indeed \(f(x)=2-(x-1)/(x(x+2))\) lies in \((2-1/x,2]\) for positive integers, and \(4/(q-2j+1)>1/(q-j)\).
+
+Set \(B_{s+1}=0\). Summation by parts writes \eqref{eq:4} as \(\sum_{j=1}^s
+(B_j-B_{j+1})a_j\). It is zero exactly when the entire row consists of units. In
+characteristic \(p\), writing \(q=\sum q_i p^i\) gives
+\((1+z)^q=\prod_i(1+z^{p^i})^{q_i}\). Every coefficient through \(q\) survives
+precisely when all digits below the leading digit are \(p-1\). If a lower digit is
+smaller, increasing that digit by one and setting all others to zero gives a missing
+coefficient. Adding one to \(q\) translates this digit pattern into \eqref{eq:1}. The
+case \(q=0\) is immediate.
+\end{proof}
+
+At the first exceptional genus we can compute the nullity itself.
+For this we work directly on the special fiber.
+
+\begin{proposition}[The first obstruction]\label{thm:4}
+For \(q=p\) and \(W\) base-point-free over the field, both the kernel and the cokernel
+of \eqref{eq:3} at \(e=q\) have dimension \(\binom{2p}{p-2}\).
+\end{proposition}
+
+\begin{proof}
+Put \(C_0=S^{p-2}Q\otimes\det Q\). The map \(D^pQ\to S^pQ\) over the field has image
+the span of pure \(p\)-th powers, and both its kernel and cokernel are isomorphic to
+\(C_0\). Indeed the polarized derivative \(S^p Q\to Q\otimes S^{p-1}Q\) has kernel the
+two pure powers in each frame. Its image lies in the kernel of multiplication by
+Euler's identity and equals that kernel by the ranks. The rank-two Koszul sequence
+identifies the kernel of multiplication with \(C_0\). Dualizing the cokernel
+description for \(Q^\vee\) gives the kernel description since \(p-2<p\).
+
+In \eqref{eq:6}, \(C_0(-1-h)=S^{p-2}Q(-h)\) is acyclic for \(h>0\), and for \(h=0\)
+has just \(H^0=S^{p-2}U\). Breaking the map of powers into two short exact sequences
+and using acyclicity of \(S^pQ(-1-h)\) shows that the only nonzero dual high column
+occurs at \(h=0\), with cohomology \(S^{p-2}U\) in degrees 0 and 1. After Serre
+duality the quotient complex of high columns therefore has cohomology of dimension
+\(\dim S^{p-2}U\) in total degrees \(-1,-2\). The full complex resolves zero, so the
+low complex has these dimensions in degrees \(0,-1\). Finally \(n=p+3\) gives \(\dim
+S^{p-2}U=\binom{2p}{p-2}\).
+\end{proof}
+
+\section{Secants and the linear strand in arbitrary characteristic}
+
+We pass from the linear strand of a surface swept out by secants to
+the map \eqref{eq:3}. The issue over a valuation ring is to keep track of
+which cycles have coefficients in the original linear system.
+
+Let \(P_j\) be the polynomials of degree at most
+\(j\), regarded as binary forms of degree \(j\). Put \(V_0=P_g\), and
+\(D=\operatorname{Sym}^2\mathbb P^1=\mathbb P^2\). Let \(B\) be a plane conic. The
+three cases we need are the dilation conic, the diagonal conic in odd characteristic,
+and a double line. Write
+\[
+ \sigma:\mathbb P^1_x\times\mathbb P^1_y\longrightarrow D,\qquad
+ (x,y)\longmapsto[1:x+y:xy],\qquad Z=\sigma^{-1}(B).
+\]
+We require \(Z\to\mathbb P^1_x\) to be finite flat of degree two. All our choices meet
+this requirement. On \(D\) let \(E\) be the rank-two bundle of restrictions of degree
+\(g\) forms to the universal length-two divisor. Its evaluation sequence is
+\begin{equation}\label{eq:10}
+ 0\longrightarrow P_{g-2}\otimes\mathcal O_D(-1)
+  \longrightarrow V_0\otimes\mathcal O_D\longrightarrow E\longrightarrow0,
+\end{equation}
+since a form vanishing on a pair is a multiple of its binary quadratic. Set
+\(\pi\colon Y=\mathbb P_B(E|_B)\to B\), with tautological bundle \(\mathcal H\). The inclusion
+\(Z\subset Y\) is evaluation at the marked member \(x\) of the pair. It is a relative
+Cartier divisor of degree two. Indeed degree \(g\) forms separate every length-two
+subscheme, and the marked subscheme is flat over \(B\) and Cartier on each ruling.
+Write \(A_B\) for the image of \(\operatorname{Sym}V_0\) in \(\bigoplus_j
+H^0(Y,\mathcal H^j)\). The group \(K_{i,1}(A_B)\) depends only on degrees \(0,1,2\).
+
+For \(d=i+1\), \(e=g-i-2\), \(1\le i\le g-2\), put \(U=P_d^\vee\). The identification
+\begin{equation}\label{eq:11}
+ \bigwedge^2P_d \simeq H^0(D,\mathcal O_D(d-1)),\qquad
+ f\wedge l\longmapsto \frac{f(x)l(y)-l(x)f(y)}{y-x}
+\end{equation}
+holds also in characteristic two. The numerator vanishes on the diagonal and the
+quotient is symmetric. The map is injective by the monomial basis and the ranks
+coincide. In fact the change of basis is integral unimodular, since after
+multiplication by \(y-x\) the alternating monomial pairs are an integral basis of
+alternating biforms with zero diagonal. Let \(W_B\subset\bigwedge^2 U\) be the image
+of the dual of restriction from \eqref{eq:11} to \(B\). Restriction is onto by the
+plane conic sequence and \(H^1(\mathbb P^2,\mathcal O(t))=0\), and \(\dim W_B=2d-1\).
+
+\begin{proposition}\label{thm:5}
+There is a kernel identification
+\begin{equation}\label{eq:12}
+          K_{i,1}(A_B)\simeq \ker \Phi_{W_B,g-i-2}.
+\end{equation}
+For the dilation conic of Section~4 the same identification holds over
+a discrete valuation ring and over each of its quotients by a power
+of the uniformizer, provided the two multipliers \(\rho,\rho^{-1}\)
+are units and remain distinct on reduction.
+\end{proposition}
+
+\noindent\emph{Kernel and cokernel.}
+The syzygy group in \eqref{eq:12} is the \emph{kernel} of \(\Phi\).
+The degree \(e\) Koszul module is its \emph{cokernel}.
+For a square matrix over a field their dimensions agree. Over a discrete
+valuation ring the kernel can vanish while the cokernel has positive
+length. For each coefficient ring \(R\), including \(A/p^b A\), we form
+the image algebra anew as
+\[
+ A_{B,R}=\operatorname{im}\left(
+ \operatorname{Sym}_R(V_{0,R})\longrightarrow
+ \bigoplus_{j\ge0}H^0(Y_R,\mathcal H_R^j)\right).
+\]
+Thus \eqref{eq:12} computes the kernel over \(R\) itself. Reducing the kernel
+over \(A\) would lose the very classes we need.
+
+\begin{proof}
+The extra linear sections on \(Y\) measure precisely the failure of descent at the
+marked points. For the projection \(\alpha:Z\to\mathbb P^1_x\), the sequence of the
+divisor of bidegree \((2,2)\) gives
+\begin{equation}\label{eq:13}
+    0\longrightarrow\mathcal O\longrightarrow\alpha_*\mathcal O_Z
+      \longrightarrow\mathcal O(-2)\longrightarrow0.
+\end{equation}
+Indeed the last term is \(R^1\operatorname{pr}_{x*}\mathcal O(-2,-2)\). Restricting
+\(\mathcal H\) from \(Y\) to \(Z\) preserves all global sections since the kernel has
+relative degree \(-1\) over \(B\), with zero direct images. Thus \(V_0\) injects into
+\(H^0(Y,\mathcal H)\), and the quotient is \(P_{g-2}\) by \eqref{eq:13}.
+
+Let \(M_Y=\ker(V_0\otimes\mathcal O_Y\to\mathcal H)\), and
+\(M_x=\ker(V_0\otimes\mathcal O_{\mathbb P^1}\to\mathcal O(g))=P_{g-1}\otimes\mathcal
+O(-1)\). From
+\[
+ 0\to\bigwedge^d M_Y\to\bigwedge^d V_0\otimes\mathcal O_Y
+             \to\bigwedge^{d-1} M_Y\otimes\mathcal H\to0
+\]
+and \(H^1(Y,\mathcal O_Y)=H^1(B,\mathcal O_B)=0\) by the plane conic sequence, we get
+the group of cycles with coefficients in \(H^0(Y,\mathcal H)\), modulo boundaries, as
+\(H^1(Y,\bigwedge^d M_Y)\). Here cycles are the global sections of the rightmost
+bundle by the evaluation sequence. Boundaries have their coefficients in \(V_0\). To
+have a cycle for \(A_B\) requires exactly that the coefficient image under
+\eqref{eq:13} vanish. On \(Z\), \(M_Y=\alpha^*M_x\). Restriction followed by
+\eqref{eq:13} gives
+\begin{equation}\label{eq:14}
+ H^1(Y,\bigwedge^d M_Y)\longrightarrow
+ H^1(\mathbb P^1,(\bigwedge^d M_x)(-2)).
+\end{equation}
+The coefficient condition is precisely the kernel of \eqref{eq:14}. Indeed the
+corresponding connecting map on the line from \(H^0((\bigwedge^{d-1}M_x)(g-2))\) is
+injective since \(H^0(\mathcal O(-2))=0\). Naturality of the two evaluation sequences
+identifies the image of each cycle under \eqref{eq:14} with this connecting map
+applied to its coefficient image. This argument only uses products of linear sections,
+so no normality assertion about the image of \(Y\) is needed.
+
+We now compute \eqref{eq:14}. The pullback of the kernel in \eqref{eq:10} is a
+subbundle of \(M_Y\) with quotient
+\(\mathcal H^{-1}\otimes\pi^*(\det(E|_B))\). In the induced sequence of exterior powers the quotient is the
+tensor product of the \((d-1)\)-st exterior power of the pulled-back kernel with this
+line bundle, so has relative degree \(-1\). Thus the source is
+\[
+ \bigwedge^d P_{g-2}\otimes H^1(B,\mathcal O_B(-d)),
+\]
+and the target is \(\bigwedge^d P_{g-1}\otimes P_d^\vee\). We compute the map in two steps.
+
+\emph{The trace.} The boundary for the conic embeds
+\(H^1(B,\mathcal O_B(-d))\) in \(H^2(D,\mathcal O_D(-d-2))\).
+Its dual is restriction in degree \(d-1\). Pullback along \(\sigma\)
+takes this second group to
+\[
+ H^2(\mathbb P^1\times\mathbb P^1,\mathcal O(-d-2,-d-2))
+   =P_d^\vee\otimes P_d^\vee .
+\]
+On a tensor \(f(x)l(y)\) the dual of this pullback is the divided
+difference in \eqref{eq:11}, up to sign. To see this, put \(u=x+y\)
+and \(v=xy\). The free algebra with basis \(1,x\) has relation
+\(x^2-ux+v=0\). The functional sending \(a+bx\) to \(b\) generates
+its dualizing module, since the associated pairing has determinant
+\(-1\). On distinct pairs this functional takes the difference of the
+two values divided by the difference of the roots. This is the trace
+on top forms, as one sees by summing the two inverse Jacobians. The
+formula extends across the diagonal without division by two.
+
+\emph{Multiplication.} The remaining operation multiplies each of the \(d\) factors of
+\(P_{g-2}\) by the linear form \(t-y\), then takes \(H^2\) into \(\bigwedge^d
+P_{g-1}\otimes H^2(\mathcal O(-d-2,-2))\). In fact the inclusion of the kernel at
+\(\{x,y\}\) into the one at \(x\) removes the common factor \(t-x\) and leaves
+\(t-y\). These two operations compute \eqref{eq:14} by naturality of the boundary of
+\(Z\subset\mathbb P^1\times\mathbb P^1\) with respect to this multiplication. More
+explicitly, before taking the boundary the map goes from \(\mathcal O_Z(-d,-d)\) to
+\(\mathcal O_Z(-d,0)\) with the two exterior factors understood. After twisting the
+defining sequence of \(Z\), the latter boundary takes values in \(H^2(\mathcal
+O(-d-2,-2))\). This is exactly the projection \eqref{eq:13} on cohomology by the first
+projection.
+
+For \(b\ge d-1\) we have \(\bigwedge^d P_b\simeq S^{b-d+1}(P_d^\vee)\) in these
+coordinates. Send a wedge to the determinant of evaluations in \(d\) variables
+\(t_1,\ldots,t_d\), divided by the Vandermonde. The quotient is a symmetric section of
+multidegree \(b-d+1\), hence a form of that degree on \(\operatorname{Sym}^d\mathbb
+P^1=\mathbb P_{\mathrm{lines}}(P_d)\) in the convention of lines of binary forms. This is an
+isomorphism over the integers, since the monomial wedges give Schur polynomials with
+leading monomial symmetric functions of coefficient one in the corresponding
+rectangle. Alternatively injectivity and equality of ranks on every field follow
+directly from the alternating monomials and the dimension \(\binom{b+1}d\), giving
+integral invertibility. Under this identification the second operation multiplies by
+\(\prod_\nu(t_\nu-y)\). Its coefficients in \(y\) are exactly the linear coordinates
+of the divisor on the symmetric product. Contracting the \(y\) copy of \(P_d^\vee\) is
+ordinary symmetric multiplication. Applied to the alternating tensor in the first
+operation this gives \eqref{eq:3}. For the dilation conic over a discrete valuation
+ring or any of its indicated quotients these computations use vector bundles, the
+split relative projective-space cohomology, and the two divisor sequences. The conic
+is a projective line over the base and both finite projections are flat. The
+evaluation sequence and the test on coefficients apply verbatim over the chosen ring.
+This proves \eqref{eq:12}.
+\end{proof}
+
+\section{The nodal test curve and the missing pencils}
+
+Choose a scalar \(\rho\) of order greater than \(\max(2,\lceil g/2\rceil)\) and
+distinct nonzero points \(b_j,\rho b_j\) for \(1\le j\le g\), with all \(2g\) entries
+distinct. Identify \(b_j\sim a_j=\rho b_j\) on a projective line. Call the resulting
+integral nodal genus \(g\) curve \(X\). In \eqref{eq:12} use
+\[
+ B_\rho:\quad z\longmapsto [1:(1+\rho)z:\rho z^2].
+\]
+It is a smooth conic since \(1+\rho\ne0\). The cover \(Z\) is the union of the two
+graphs \(y=\rho x,\ y=\rho^{-1}x\). Under \eqref{eq:11} restriction sends \(x^i\wedge
+x^j\) to \((\rho^j-\rho^i)z^{i+j-1}/(\rho-1)\). In degree
+\(d<\operatorname{ord}(\rho)\) its kernel contains no nonzero decomposable element.
+Indeed reduce a basis of a putative pencil to distinct leading degrees \(i<j\). The
+leading coefficient after restriction is a product of two nonzero leading coefficients
+and \((\rho^j-\rho^i)/(\rho-1)\). This proves the base-point-free hypothesis of
+Theorem~\ref{thm:3} when \(g=2q+3\) and \(d=q+2\). Indeed for \(i=k\)
+the parameters in Proposition~\ref{thm:5} are then \(e=q\),
+\(\dim U=q+3\) and \(\dim W_{B_\rho}=2q+3\).
+
+\begin{lemma}\label{thm:6}
+There are isomorphisms \(K_{i,1}(X,\omega_X)\simeq K_{i,1}(A_{B_\rho})\), also over the truncated rings of Proposition~\ref{thm:5}.
+\end{lemma}
+
+\begin{proof}
+Take \(H(t)=\prod_j(t-a_j)\in V_0\). No ruling lies in \(H=0\), since the roots
+include no dilation pair or fixed point. Its zero scheme on \(Y\) is a section
+isomorphic to \(B_\rho\). The classes of \(H(t)/(t-a_j)\) are a basis modulo \(H\). On
+that section the coordinates are, up to a common nonzero factor,
+\[
+ \prod_{l\ne j}(z-a_l)(z-b_l).
+\]
+Indeed take the difference of the two cross-products of \(H\) and \(H/(t-a_j)\)
+evaluated at \(z,\rho z\), divided by \((\rho-1)z\). Multiplication by
+\(dz/\prod_l(z-a_l)(z-b_l)\) gives the canonical basis \(dz/((z-a_j)(z-b_j))\), by
+opposite residues at each pair.
+
+If a quadratic expression in \(V_0\) vanishes on the section, on \(Y\) it is \(H\)
+times a section of \(\mathcal H\). Its restriction to \(Z\) descends from \(x\). The
+image of the other factor under \eqref{eq:13} is therefore killed by multiplication by
+the monic \(H(x)\), which is injective. Thus this factor is in \(V_0\). Conversely any
+multiple of \(H\) vanishes on the section. Hence the quotient by \(H\) gives exactly
+the linear forms and their quadratic relations on \(X\). Multiplication by \(H\) is
+injective in the section algebra since it cuts a Cartier section. The Koszul complex
+first on \(H\) and then on a complementary basis therefore computes the linear strand
+on the quotient. Only the inclusion of the degree-two image in \(H^0(X,\omega^2)\) is
+needed.
+
+For the integral comparison, lift \(\rho\) and the \(b_j\) to the Witt
+ring of the residue field and set \(a_j=\rho b_j\) after lifting.
+All required differences remain units. Identifying the disjoint sections
+in pairs gives a flat nodal family. On the normalization the structure
+sheaf of the family is the kernel of the differences of values at the
+pairs, with free quotient over the base. The opposite-residue basis and
+the quadratic calculation above work over each \(A/p^b A\), since a
+monic polynomial remains a nonzero divisor there. Applying \eqref{eq:12} to the
+image algebra over that ring gives the comparison at every precision.
+\end{proof}
+
+We next control pencils in a smoothing. Twisting on a resolution can
+remove a gluing condition at a node. Each condition lost costs one unit
+of degree on the normalization. For the dilation pairs this leaves too
+many roots for a nonzero divided difference.
+
+\begin{lemma}\label{thm:7}
+For \(g=2q+3\), \(X\) cannot be the special fiber of a family with geometrically
+smooth generic fiber carrying a pencil of degree \(\le q+2\), even in mixed
+characteristic.
+\end{lemma}
+
+\begin{proof}
+Suppose such a smoothing exists over a discrete valuation ring.
+After a finite extension we may assume the pencil and its line bundle
+are defined over the fraction field, and the nodes and branches split. Resolve the
+equations \(uv=\pi^{e_j}\), where \(\pi\) is a uniformizer, by the usual chains of
+\(e_j-1\) rational curves. Extend the line bundle by the closure of a divisor on the
+regular surface. Twisting by vertical chain components makes the degrees on each chain
+either all zero or zero except for a single entry equal to one. Indeed their intersection matrix has
+diagonal \(-2\), adjacent entries \(1\) and absolute determinant \(e_j\)
+by the tridiagonal determinant recurrence. The map
+\((d_l)\mapsto\sum_l l\,d_l\bmod e_j\) annihilates the columns and is
+surjective, so it identifies the cokernel with \(\mathbb Z/e_j\).
+The zero vector and the unit vectors give all residue classes. Distinct chains are disjoint. A
+node of thickness one already enforces gluing.
+
+On a degree-zero chain the endpoints are related by a nonzero gluing scalar. On a
+chain of total degree one, the section on the unique degree-one component is
+determined by arbitrary values at its two ends. All other components transmit these
+values by scalars. In both cases restriction to the original component is injective on
+global sections. By semicontinuity there are therefore two independent sections on the
+partial normalization retaining the degree-zero gluings, of degree at most \(q+2-s\),
+where \(s\) nodes have been released. This description also applies to an arbitrary
+integral nodal special fiber with its own normalization.
+
+For \(X\) these sections give independent polynomials \(f,l\) of degree at most
+\(q+2-s\). The divided difference in \eqref{eq:11} at \(z,\rho z\) has degree at most
+\(2(q+2-s)-2\), by cancellation of the equal top powers. It vanishes at all \(g-s\)
+retained \(b_j\), even if both sections vanish at one end of a pair, and
+\(g-s=2q+3-s>2q+2-2s\). It must vanish identically, contrary to the leading-degree
+argument. If the degree is below one there cannot even be two independent sections.
+\end{proof}
+
+\section{The vertical divisor}
+
+We work on the open substack \(\mathcal I_g\) of geometrically integral
+stable curves. We use the smoothness of the stable-curve stack over
+\(\mathbb Z\), the irreducibility of its geometric fibers and the independent
+smoothing parameters for the nodes \cite{DM}. On the characteristic-zero
+fiber of \(\mathcal I_g\) there is just one boundary divisor. It is the
+closure of the locus obtained by identifying two points on a smooth
+curve of genus \(g-1\). For related determinantal constructions on
+singular curves see \cite[\S2]{A} and \cite[\S3]{De}.
+
+On smooth complex curves of genus \(2k+1\ge5\) we use the implication
+\[
+ K_{k,1}(C,\omega_C)\ne0\quad\Longrightarrow\quad
+ W^1_{k+1}(C)\ne\varnothing ,
+\]
+where \(W^1_l(C)\) parametrizes degree-\(l\) line bundles with at least
+two sections. This is the support statement in the proof of
+Hirschowitz and Ramanan \cite[Theorem~6.2]{HR} together with Voisin's
+generic vanishing \cite{V}, stated explicitly in \cite[Theorem~1]{A}.
+It holds over any algebraically closed field of characteristic zero.
+Indeed, descend the curve to a finitely generated extension of
+\(\mathbb Q\) and embed that extension in \(\mathbb C\).
+The ranks of the Koszul differentials are unchanged by field extension.
+Geometric nonemptiness of the finite-type scheme \(W^1_{k+1}\) is likewise
+unchanged, and a point exists over a finite extension of the field of
+definition. This applies in particular at geometric generic points of
+horizontal divisors.
+
+\begin{lemma}\label{thm:8}
+On \(\mathcal I_{2k+1}\), vanishing of \(K_{k,1}\) is the nonvanishing of one
+determinant between vector bundles of the same rank, compatible with base
+change.
+\end{lemma}
+
+\begin{proof}
+The canonical bundle is generated. This is standard for smooth curves. On an integral
+nodal curve, ordinary differentials on the normalization suffice at smooth points if
+the normalization has positive genus. In genus zero a differential with just two
+opposite poles has no other zeros. At a node use a differential with opposite nonzero
+residues on the two branches and regular elsewhere, which exists by the residue exact
+sequence or Riemann--Roch. Let \(M=\ker(V\otimes\mathcal O_C\to\omega_C)\). Serre
+duality is available since nodes are Gorenstein. The evaluation sequence gives
+\[
+ K_{i,j}=\ker\big[H^1(\textstyle\bigwedge^{i+1}M\otimes\omega_C^{j-1})
+        \to\bigwedge^{i+1}V\otimes H^1(\omega_C^{j-1})\big].
+\]
+Using \(\operatorname{rank}M=g-1\) and \(\det M\simeq\omega_C^{-1}\) up to a constant
+line, dualizing for \(j=2\) gives exactly the quotient of the linear cycles by their
+boundaries, \(K_{g-2-i,1}\) up to a constant line. For \(j\ge3\) and \(0\le i<g-2\)
+the dual of the first space is \(H^0((\bigwedge^{g-2-i} M)\otimes\omega_C^{3-j})\) up
+to a line, hence zero. At \(j=3\) a constant alternating tensor killed by contraction
+with every canonical evaluation is zero since those evaluations span the dual. For
+\(j>3\) use negative degree.
+
+In families \(R_0,R_1,\ldots\) are locally free and commute with base change by
+connectedness, duality and Riemann--Roch, with ranks \(1,g,(2j-1)(g-1)\) for
+\(j=0,1,j\ge2\), respectively. Now set \(g=2k+1\). Write the strand of total degree
+\(k+1\) as \(E_j=\bigwedge^{k+1-j}V\otimes R_j\), with differential
+\(d_j\colon E_j\to E_{j+1}\). Exactness at \(j\ge3\) makes \(\ker d_2\) a vector bundle
+compatible with base change by splitting successively from the right. The leftmost
+arrow is split injective locally, so there is a bundle map
+\[
+                    \Delta\colon\coker d_0\longrightarrow\ker d_2,\qquad [x]\longmapsto d_1(x).
+\]
+Its fiber kernel and cokernel are \(K_{k,1}\) and \(K_{k-1,2}\), dual up to a line.
+Hence the ranks agree. This proves the assertion.
+\end{proof}
+
+\subsection{Proof of the support theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+In genus three, \(K_{1,1}\) is the space of quadrics containing the
+canonical image. A nonhyperelliptic curve is a plane quartic, so this
+space is zero. A hyperelliptic curve has a conic as canonical image.
+Assume henceforth that \(g=2k+1\ge5\).
+Work over \(\mathbb Z_{(p)}\), and let \(X\) be the characteristic-\(p\)
+dilation curve of Section~4. Its lift to characteristic zero has
+\(K_{k,1}=0\) by Proposition~\ref{thm:5}, Lemma~\ref{thm:6} and the fraction-field assertion
+of Theorem~\ref{thm:3}. Thus \(\det\Delta\) defines an effective Cartier divisor
+on the regular stack \(\mathcal I_g\).
+
+\emph{The boundary.}
+A horizontal component contained generically in the boundary would
+contain the entire irreducible boundary divisor in characteristic zero.
+The lifted dilation curve belongs to this divisor, since we can smooth
+all but one of its nodes. The nonzero determinant on this lift therefore
+excludes the boundary as a component. It leaves open the possibility
+that a different horizontal component passes through \(X\).
+
+\emph{The remaining horizontal components.}
+Each now has a smooth characteristic-zero generic curve, hence a
+pencil of degree at most \(k+1\) after finite extension by the support
+implication above. At any point of the closure we may realize this
+specialization over a discrete valuation ring. Indeed, on an
+\'etale chart localize the integral horizontal component at the point.
+In dimension one take its normalization. In higher dimension take
+the normalized blowup of the closed point of this local scheme and
+the local ring of a generic point of an exceptional divisor. These
+schemes are excellent, and the resulting trait has the required
+generic and special images. We may extend the fraction and residue
+fields as needed. Lemma~\ref{thm:7} excludes every such specialization at \(X\).
+This second exclusion uses the special curve itself and applies to
+all smoothings, independently of the lift used for the boundary.
+
+\emph{The vertical component.}
+On a regular \'etale chart at a characteristic-\(p\) point write the
+local equation as \(f=p^\nu u\) with \(u\notin(p)\). Smoothness makes
+the quotient by \(p\) a regular local domain. If \(u\) is a nonunit,
+a minimal prime over \((u)\) has height one and avoids \(p\). It would
+give a horizontal branch. Thus at \(X\) the factor \(u\) is a unit.
+If \(\nu>0\), the determinant vanishes on a nonempty open part of the
+special fiber and hence on the entire geometric fiber by irreducibility.
+
+At \(X\), Proposition~\ref{thm:5} and Lemma~\ref{thm:6} identify the kernel of \(\Delta\)
+with \(\ker\Phi_{W_{B_\rho},q}\). By Theorem~\ref{thm:3} this kernel is nonzero
+exactly when \eqref{eq:1} fails. In that case \(\nu>0\), which proves universal
+nonvanishing. If \eqref{eq:1} holds, the determinant is a unit at \(X\), so
+there is no vertical component anywhere over \(p\). Openness and
+smoothing give generic vanishing. At any smooth point of the special
+fiber where the determinant vanishes, the local argument produces
+a horizontal branch. The pencil on its generic curve specializes to a
+pencil on the smooth special curve by extension of the line bundle and
+upper semicontinuity. There are no chains on which to lose degree.
+
+For the converse let \(u,v\) generate such a pencil in a line bundle \(L\).
+Riemann--Roch gives \(k+1\) independent sections \(t_0,\ldots,t_k\) of \(\omega_C
+L^{-1}\). With \(x_i=u t_i,\ y_i=v t_i\) and \(E=\langle x_i\rangle\), the usual
+scroll cycle is
+\[
+    \sum_{i=0}^k(-1)^i
+      (x_0\wedge\cdots\wedge\widehat{x_i}\wedge\cdots\wedge x_k)
+          \otimes y_i.
+\]
+The products \(x_i y_j=x_j y_i\) give cancellation in pairs. Some \(y_i\) lies outside
+\(E\), since otherwise multiplication by the nonconstant rational function \(v/u\)
+would preserve a nonzero finite-dimensional space of rational sections and would have
+an eigenvector. A boundary with exterior factor in \(\bigwedge^k E\) has its last
+factor in \(E\) as well. Indeed, in a basis extending one of \(E\), every exterior
+monomial of length \(k+1\) involving a vector outside \(E\) has a term still involving
+such a vector in the exterior factor after comultiplication. This term determines its
+original monomial uniquely. Projecting the cycle onto \(\bigwedge^k E\otimes(V/E)\)
+thus proves it is not a boundary.
+\end{proof}
+
+\subsection{Vertical multiplicity}
+For \(g\ge5\), the vertical multiplicity of the divisor of \(\det\Delta\)
+over \(p\) equals \(L(q,p)\) in \eqref{eq:4}. Indeed its local equation at
+\(X\) is a unit times \(p^\nu\), including the possibility \(\nu=0\).
+The Witt family of Lemma~\ref{thm:6} factors through the chart by the
+henselian property and \'etaleness, so the pulled-back determinant
+has valuation \(\nu\). For every \(b\ge1\), Proposition~\ref{thm:5} and Lemma~\ref{thm:6}
+over \(A/p^b A\) identify the kernels of the two square maps over
+this quotient. If a generically invertible matrix has elementary-divisor
+valuations \(\lambda_i\), the length of its kernel modulo \(p^b\) is
+\[
+ \sum_i\min\{b,\lambda_i\}.
+\]
+Taking \(b\) larger than every valuation for both maps gives
+\(\nu=v_p(\det\Phi_{W_{B_\rho},q})=L(q,p)\). The two presentations
+may have different sizes.
+
+This length need not equal the nullity. For example, at \((q,p)=(4,2)\)
+the determinant has valuation \(46\), whereas the dilation kernel has
+dimension \(28\). For a general smooth curve \(C\) of genus \(2p+3\), semicontinuity,
+Proposition~\ref{thm:4} and Theorem~\ref{thm:1} give
+\[
+ 1\le\dim K_{p+1,1}(C,\omega_C)\le\binom{2p}{p-2}.
+\]
+
+\emph{An alternative proof at the first failure.} For \(q=p\) one can bypass the
+length formula entirely. In \eqref{eq:3} the dilation subspace has no resonance by the
+leading-degree test. Here \(n=p+3\) and \(m=2n-3\), so \cite[Theorem~7.1(ii)]{RV}
+gives a nonzero Koszul module in degree \(2n-8=2p-2\). Since it is generated in degree
+zero and \(2p-2\ge p\), degree \(p\) is nonzero. Squareness, \eqref{eq:12}, Lemmas
+6--8 and the horizontal exclusion give the same universal critical nonvanishing.
+Proposition~\ref{thm:4} gives the more precise nodal dimension without invoking
+\cite{RV}.
+
+\section{Consequences for even genus and special curves}
+
+\begin{proposition}\label{thm:9}
+In genus \(2h\ge4\) and characteristic \(p>0\), the generic vanishing
+holds if either \(h-2\) or \(h-1\) satisfies \eqref{eq:1}.
+\end{proposition}
+
+\begin{proof}
+A partial normalization induces an injection on \(K_{i,1}\) from the normalized curve
+to the original one. Indeed there are inclusions on canonical sections and their
+products, and a retraction of the inclusion on vector spaces induces a retraction on
+exterior comultiplications. Thus a boundary lying in the smaller middle term is a
+boundary there, without division by \(i+1\). If \(h-1\) satisfies \eqref{eq:1},
+normalize one pair on the good dilation example of genus \(2h+1\) and smooth the
+resulting curve.
+
+For the other sufficient condition take a dilation curve of genus \(2h\) using order
+\(>h+1\). Use \(d=h\) in \eqref{eq:11}. If \(h-2\) satisfies \eqref{eq:1}, the Koszul
+module for \(W_B\) vanishes at \(e=h-2\) by Theorem~\ref{thm:3}, hence at \(h-1\)
+since it is generated in degree zero by the usual polynomial Koszul complex. For
+\(i=h-1\) the kernel in \eqref{eq:12} has dimension
+\[
+              (2i+1)\binom{g-1}{i+1}
+             -(i+2)\binom{g}{i+1}+\binom{g+1}{i+1}.
+\]
+This is exactly \(\dim K_{i,1}-\dim K_{i-1,2}\). Indeed the Hilbert series of the
+canonical ring from Lemma~\ref{thm:8} is \((1+(g-2)z+(g-2)z^2+z^3)/(1-z)^2\). Take
+\((-1)^i\) times the coefficient of \(z^{i+1}\) after multiplication by \((1-z)^g\),
+using the strand vanishings in Lemma~\ref{thm:8}. Expanding gives the displayed
+expression. Thus \(K_{h-2,2}=0\), and duality and smoothing finish the proof. More
+generally the same subtraction gives \(\dim K_{h,1}=\dim\coker\Phi_{W_B,h-1}\) for
+\(d=h\).
+\end{proof}
+
+This proves even-genus vanishing in particular when \(p\ge h-1\). The converse to
+Proposition~\ref{thm:9} fails, as shown by \((10,3)\) in Section~8. Thus the adjacent
+odd genera give only a sufficient test.
+
+\newpage
+\begin{theorem}[Linear growth]\label{thm:10}
+Let \(C\) be a smooth curve of genus \(u\) and gonality \(d\ge3\) in characteristic \(p>0\), with \(u\ge 2d-2\). Suppose
+\begin{equation}\label{eq:15}
+  \dim W^1_{d+j}(C)\le j\quad(0\le j\le u-2d+2),
+  \qquad u-d+1=b p^a,\quad a\ge0,\quad 1\le b<p,
+\end{equation}
+where \(W^1_l\) parametrizes line bundles of degree \(l\) with at least two sections.
+Then \(K_{i,1}(C,\omega_C)=0\) for \(i\ge u-d+1\). In particular Green's predicted
+vanishing holds.
+\end{theorem}
+
+\begin{proof}
+We adapt the nodal argument of Aprodu \cite[Theorem~2]{A}.
+We first justify that the dimension bound also holds for the variety of pencils
+including their two-dimensional spaces of sections. On the stratum with
+\(h^0(L)=r+1\), choose \(r-1\) general ordered points and remove them. They impose
+independent conditions and leave exactly two sections. Gonality gives \(j\ge r-1\).
+Over a fixed resulting bundle there are only finitely many possible ordered additions
+restoring \(r-1\) sections. Each addition must raise \(h^0\) by one, so by
+Riemann--Roch its point belongs to the base locus of the residual series just before
+the addition. That series has a section since the degrees in question are at most
+\(u-d+2\le u-1\). The incidence of bundles with the ordered points has finite fibers over
+\(W^1_{d+j-r+1}(C)\), of dimension at most \(j-r+1\). Subtracting
+the \(r-1\) point parameters bounds the stratum by \(j-2(r-1)\).
+Choosing a two-plane adds \(2(r-1)\).
+
+Glue \(t=u-2d+3\) general pairs on \(C\). The resulting integral nodal curve has genus
+\(2k+1\) with \(k=u-d+1\). Its syzygy divisor has no vertical component by
+\eqref{eq:15} and the proof of Theorem~\ref{thm:1}. If \(K_{k,1}\ne0\), the proof of
+Theorem~\ref{thm:1} and the chain argument of Lemma~\ref{thm:7} give a pencil of
+degree at most \(k+1-s=d+\ell-1\) on \(C\), compatible with the \(\ell=t-s\) retained
+pairs. If \(\ell=0\) this is impossible. Otherwise the possible pencils have dimension
+at most \(\ell-1\) by the first paragraph and the finite union over degrees. For each
+fixed pencil the determinant of the two evaluations on a variable pair does not vanish
+identically, since the ratio is nonconstant. Its zero set has dimension at most one,
+including pairs with base points. This is valid even for inseparable maps. The
+incidence variety has dimension at most \(2\ell-1\) in a space of \(2\ell\) pair
+parameters, and there are only finitely many choices of retained pairs. General pairs
+exclude it. The injection used in Proposition~\ref{thm:9} yields
+\(K_{k,1}(C,\omega_C)=0\), which propagates to all larger indices. A minimal pencil
+gives \(\Cliff(C)\le d-2\) whenever it is special with at least two residual sections,
+as follows from \(u\ge2d-2\). The vanishing therefore covers the conjectured range.
+\end{proof}
+
+\emph{Higher-dimensional Clifford series.} More generally, take any integer \(3\le
+D\le\gon(C)\) with \(u\ge 2D-2\), and impose \eqref{eq:15} with \(D\) in place of
+\(d\). Then the same argument gives \(K_{i,1}=0\) for \(i\ge u-D+1\). Indeed the only
+uses of gonality up to that vanishing were the lower bound on the degree after
+removing points and the exclusion of degree \(D-1\) when all pairs are released. For
+\(D=c+2\) this gives Green's predicted range for Clifford index \(c\), even if the
+gonality is \(c+3\). In the latter case the dimension hypothesis allows \(\dim
+W^1_{c+3}=1\) whenever this degree is in the tested range.
+
+For \(u=10\) and \(d=6\), the growth condition requires
+\(\dim W^1_6(C)=0\). The characteristic-zero \(E_6\)-covers of
+Aprodu, Farkas and Park have \(\dim W^1_6(C)=1\)
+\cite[Proposition~2.3]{AFP}. Positive dimension alone excludes them
+from the growth hypothesis. Their general member has Clifford index
+four and \(K_{3,2}\ne0\) by \cite[Theorem~1.1]{AFP}.
+
+\clearpage
+\section{Three models for the critical group}
+
+Put \(h=\lfloor g/2\rfloor\), \(d=h+1\) and \(e=g-2-h\).
+We compare the dimension of \(K_{h,1}\) on three models. The first
+is the rational nodal curve of Section~4 (N), the second the reduced
+tangent surface in \(\mathbb P^g\) (T), and the third a canonical
+hyperplane ribbon on the balanced K3 carpet (R). We use the
+hyperplane bundle for the surfaces. The carpet computation concerns
+a degeneration of a K3 surface. Each group of four columns lists
+the characteristics \(2,3,5,7\) in that order.
+
+Each nullity \(z\) determines two ranks. The smaller matrix has
+\[
+          M_g=(2h+1)\binom{g-1}{e}\quad\text{columns and rank } M_g-z.
+\]
+The original map \(\bigwedge^h V\otimes V\to\bigwedge^{h-1}V\otimes R_2\) has rank
+\begin{equation}\label{eq:16}
+            v\binom vh-\binom v{h+1}-z,
+\end{equation}
+where \(v\) is the dimension of the space of linear forms, so \(v=g\) for a curve and
+\(v=g+1\) for either surface. This follows from injectivity at the left end. The
+equality of the carpet and ribbon Betti numbers uses a regular linear section.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rr@{\hskip 1.4em}rrrr@{\hskip 1.4em}rrrr@{\hskip 1.4em}rrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Nodal curve} & \multicolumn{4}{c}{Tangent surface} & \multicolumn{4}{c}{Ribbon}\\
+\cmidrule(r){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+\(g\) & \(M_g\) & 2 & 3 & 5 & 7 & 2 & 3 & 5 & 7 & 2 & 3 & 5 & 7 \\
+\midrule
+5 & 20 & 0 & 0 & 0 & 0 & 8 & 2 & 0 & 0 & 0 & 0 & 0 & 0 \\
+6 & 35 & 0 & 0 & 0 & 0 & 15 & 3 & 0 & 0 & 0 & 0 & 0 & 0 \\
+7 & 105 & 1 & 0 & 0 & 0 & 45 & 15 & 0 & 0 & 3 & 0 & 0 & 0 \\
+8 & 189 & 0 & 0 & 0 & 0 & 84 & 24 & 0 & 0 & 4 & 0 & 0 & 0 \\
+9 & 504 & 0 & 6 & 0 & 0 & 224 & 84 & 4 & 0 & 24 & 6 & 0 & 0 \\
+10 & 924 & 0 & 1 & 0 & 0 & 420 & 140 & 5 & 0 & 35 & 1 & 0 & 0 \\
+11 & 2310 & 28 & 10 & 0 & 0 & 1050 & 420 & 35 & 0 & 140 & 14 & 0 & 0 \\
+12 & 4290 & 7 & 0 & 0 & 0 & 1980 & 720 & 48 & 0 & 216 & 6 & 0 & 0 \\
+13 & 10296 & 64 & 0 & 120 & 0 & 4752 & 1980 & 274 & 6 & 720 & 48 & 120 & 0 \\
+14 & 19305 & 15 & 0 & 36 & 0 & 9009 & 3465 & 315 & 7 & 1155 & 63 & 36 & 0 \\
+15 & 45045 & 315 & 390 & 315 & 0 & 21021 & 9009 & 1245 & 63 & 3465 & 642 & 315 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the extended N calculation, the characteristic-two parameters at genera 16 and 17
+are \((2,6,3)\) to accommodate all branches. The other fields use the parameters
+below. Formula \eqref{eq:2} gives exactly the bad primes 3, 5 and 7 in genus 17. In
+genus 16 the N entries at 3 and 5 give upper bounds, improved in Section~8.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(g\) & \(M_g\) & N at 2 & N at 3 & N at 5 & N at 7 \\
+\midrule
+16 & 85085 & 0 & 70 & 105 & 0 \\
+17 & 194480 & 0 & 708 & 700 & 2002 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At \((17,7)\) the additional N matrix has 194480 columns, rank 192478 and kernel
+dimension 2002. At the four first failing genera \(7,9,13,17\) for the respective
+primes \(2,3,5,7\), the N dimensions \(1,6,120,2002\) agree with
+Proposition~\ref{thm:4}.
+
+\subsection{Models, signs and fields}
+
+Use the basis \(u_0,\ldots,u_d\) dual to the monomials in \(P_d\). In each case use
+\(2d-1\) labeled columns before tensoring, indexed by \(1\le s\le 2d-1\), sending the
+\(s\)-th to
+\begin{equation}\label{eq:17}
+              \sum_{i<j,\ i+j=s}c_{ij}\,u_i\wedge u_j.
+\end{equation}
+Tensor with all degree-\(e\) monomials and apply \eqref{eq:3}. For the tangent surface
+in characteristic two we retain every label even when the corresponding vector is
+zero. A vector has weight the sum of its indices with multiplicities. The matrix
+preserves weight. Reversal \(i\mapsto d-i\) pairs the weights \(w\) and \(d(e+2)-w\)
+up to invertible diagonal factors. For N the ratio of the reversed coefficient to the
+original is \(\rho^{d-i-j}\). For T and R the coefficient depends only on \(j-i\). The
+exterior sign under reversal is common. Thus it suffices to eliminate one block in
+each reflected pair.
+
+\paragraph{Nodal curve.} Use \(c_{ij}=\rho^j-\rho^i\), dropping the common unit
+denominator. For the four primes in order use
+\((p,r,b)=(2,5,5),(3,4,4),(5,3,7),(7,2,11)\). Write \(b=\sum b_i p^i\) and form the
+field \(\mathbb F_p[T]/(T^r-\sum b_iT^i)\), interpreting \(\rho\) as the class of
+\(T\). The program verifies that its powers visit all \(p^r-1\) nonzero elements. The
+branch pairs in zero-based numbering are \((\rho^{2j},\rho^{2j+1})\) for \(0\le j<g\).
+There are not enough distinct rational points on a prime-field line for most of these
+split examples. Extension-field arithmetic uses vectors of prime-field digits.
+Restricting scalars multiplies ranks by \(r\), and scalar extension to the algebraic
+closure preserves them.
+
+In the direct check of the nodal curve, discard the common \(dz\). The square of each
+basis function has double poles at its own two branches. In the Koszul matrix, a column
+whose last index belongs to the wedge is therefore forced to have zero coefficient in
+any cycle, by the unique double-pole row. For a mixed product, its four simple-pole
+residues are \(1/\prod_{v\ne u}(u-v)\) at the four branch points \(u\) of the two
+pairs. These determine the function since it vanishes at infinity. This is the matrix
+in \texttt{original\_nodes}.
+
+\paragraph{Tangent surface.} In odd characteristic use the diagonal conic and
+\(c_{ij}=j-i\), by \eqref{eq:11}. In characteristic two the map of the diagonal to the
+symmetric square has image a line. One must distinguish the reduced tangent surface
+from a double-line construction. The reduced tangent surface is the scroll cut out by
+the minors with rows \((z_0,\ldots,z_{g-2})\) and \((z_2,\ldots,z_g)\), with
+\[
+                   \dim K_{h,1}=h\binom{g-1}{h+1}.
+\]
+Indeed \(z_i=t^i(A+iB)\) parametrizes tangent lines on a dense chart, so in
+characteristic two the even and odd coordinates form the two strings with common ratio
+\(t^2\). The formula follows from the scroll resolution. The argument in
+\cite[Theorem~5.4 and \S5.9]{AFPRW} also gives the kernel formula with the full set of labels in \eqref{eq:17},
+\(c_{ij}=j-i\), in characteristic two. The program checks both descriptions. The known
+exact critical nonvanishing locus for T is \(2p\le g+1\) by \cite[Theorems 5.1--5.2
+and \S5.9]{AFPRW}, including the separate scroll case.
+
+\paragraph{Ribbon.} Use the double line \((x+y)^2=0\) on the symmetric square. Modulo
+this square the recurrence for \((y^r-x^r)/(y-x)\) has coefficients \(x+y,-xy\). Its
+values at \(r=2l+1,2l\) are \((-xy)^l\) and \(l(x+y)(-xy)^{l-1}\), respectively. After
+the factor \((xy)^i\) is included the basis at each weight is a power of \(xy\),
+possibly times \(x+y\). Thus for \(r=j-i\),
+\[
+             c_{ij}=\begin{cases}(-1)^l&r=2l+1,\\
+                                    l(-1)^{l-1}&r=2l.
+                     \end{cases}
+\]
+To verify the carpet interpretation, put \(v=-xy,\ u=x+y,\ u^2=0\). The evaluation
+recurrence \(z_{j+2}=u z_{j+1}+v z_j\) gives
+\[
+ z_{2i}=v^i A+iuv^{i-1}B,\qquad
+ z_{2i+1}=v^i B+iuv^i A .
+\]
+The term with index \(i=0\) and coefficient zero is omitted. Set
+\(x_i=z_{2i},y_i=z_{2i+1}\). The pure \(x\)- and pure \(y\)-Hankel minors vanish, as
+do
+\(x_{i+2}y_j-2x_{i+1}y_{j+1}+x_i y_{j+2}\).
+For \(a=\lfloor g/2\rfloor,\ b=g-1-a\), both at least two in the table, these are
+exactly the generators in \cite[Theorem~3.2]{ES} for the carpet \(X(a,b)\). They
+account for all quadratic relations here. At fixed \(i+j\), pure products of each type
+span one dimension. Mixed products have constant term \(v^{i+j}AB\) and linear
+coefficient \(i v^{i+j-1}B^2+jv^{i+j}A^2\). They span two dimensions when there are at
+least two choices, since consecutive indices differ by one, and one at either extreme.
+No relation across the pure and mixed types survives the constant terms except the
+stated pure differences and mixed relations. Thus the linear strands agree.
+
+The carpet is arithmetically Gorenstein with trivial dualizing sheaf by \cite{ES}. A
+general hyperplane gives a canonical ribbon as in \cite[\S6]{RS}. Equivalently choose
+\(x_0+y_b=0\), whose two coefficients on the supporting scroll have no common zero. It
+cuts the scroll in a smooth rational section, cuts the double structure in a ribbon,
+and is a nonzerodivisor. Adjunction gives the canonical polarization.
+
+For the independent direct surface checks the three parametrizations used for the
+coordinates are \(t^i(A+\rho^i B)\), \(t^i(A+iB)\), and the displayed carpet
+recurrence. For N the quadratic \(B^2\) coefficient follows from the \(A^2\)
+coefficient and the index sum. For T the \(AB\) coefficient follows in the same way.
+For R the two pure constants at even weight determine the nilpotent coefficient. These
+facts permit the shorter product vectors in \texttt{original\_surface}.
+
+\section{Additional nodal curves}
+
+The following computations remove some jumps in the N column. They illustrate the
+difference between upper bounds and dimensions at a general point.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+\((g,p)\) & Dilation & Other nodes & General smooth curve \\
+\midrule
+\((10,3)\) & 1 & 0 & vanishing \\
+\((12,2)\) & 7 & 1 & dimension at most 1 \\
+\((14,2)\) & 15 & 0 & vanishing \\
+\((14,5)\) & 36 & 0 & vanishing \\
+\((15,2)\) & 315 & 299 & dimension \(1\) to \(299\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \((10,3)\) replace the first entry \(1\) of the branch list by \(\rho^{20}\),
+keeping its partner \(\rho\). The direct residue calculation applies.
+
+For the remaining cases we use reduction by two canonical sections \(A,B\) without
+common zeros. In the full section ring these form a regular sequence. Indeed \(A\) is
+regular by integrality, and if \(Bf=At\), then \(f/A=t/B\) is a global section in
+degree one lower by gluing on the two nonvanishing opens. A negative power has no
+sections. Taking the Koszul homology of these two forms first reduces the linear
+calculation to the quotient with \(g-2\) linear coordinates and degree-two dimension
+\(3g-3-(2g-1)=g-2\).
+
+\paragraph{Frobenius orbits in characteristic two.} An integer denotes a binary
+polynomial, bit \(j\) being the coefficient of degree \(j\). Let \(\theta\) be the
+residue of the variable modulo the degree \(g\) polynomial \(m\). Glue
+\((\theta^{2^i},\theta^{l\,2^i})\) for \(0\le i<g\). Use the following fixed parameters.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(g\) & \(m\) & \(l\) & Mask of \(A\) & Mask of \(B\) \\
+\midrule
+12 & 4119 & 511 & 32 & 1 \\
+14 & 16417 & 57 & 4 & 1 \\
+15 & 32771 & 197 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program checks irreducibility by Frobenius iteration and gcds with \(x^{2^j}-x\)
+through \(\lfloor g/2\rfloor\). It checks the \(2g\) distinct branches. For the pair
+\(u_i,v_i\) above use the \(g\) forms
+\[
+    S_j=\sum_i u_i^j(u_i-v_i)\prod_{w\ne u_i,v_i}(t-w),
+             \qquad 0\le j<g,
+\]
+where \(w\) ranges over all branches. These are canonical numerators by the residue
+calculation. They descend by Frobenius and form a basis by the Vandermonde
+determinant. The masks select sums of the indexed forms. The program checks
+coprimality and absence of a common zero at infinity, forms the quotient in degrees
+one and two by polynomial elimination, and computes the full remaining exterior
+differential by binary Gaussian elimination.
+
+\paragraph{A cyclic example in genus fourteen.} In characteristic five let \(n=13\), use the generator
+\(\rho\) of \(\mathbb F_{25}\) with \(\rho^2=3+\rho\) (the rule of Section~7 with
+\(r=2,b=8\)), and glue \(0\sim\infty\) and each \(n\)-th root of unity
+\(\zeta\sim\rho\zeta\). Put \(v=t^n,\ R=\rho^n,\ P=(v-1)(v-R)\). In the frame
+\(dt/(tP)\) a canonical basis consists of \(P,v\) and
+\[
+ S_i=t^i(A_i v+B_i),\quad A_i=1-\rho^{n-i},\quad
+ B_i=\rho^{n-i}-R,\qquad 1\le i<n .
+\]
+Indeed \(P\) gives \(dt/t\), and summing the differences
+\(dt/(t-\zeta)-dt/(t-\rho\zeta)\) against \(\zeta^i\) gives the other forms up to
+units, including \(v\) at \(i=0\). This follows by summing the geometric series over
+roots of unity, since \(5\nmid n\).
+
+Reduce by \(P,v\), which have no common zero. For weight \(k\ne0\bmod n\), \(1\le
+k<n\), apply to the coefficient \(F\) of \(t^k F(v)\) the functional \(A_k F(0)-R
+B_k[v^3]F\). This kills \(P S_k,v S_k\). The products \(S_iS_j\) have value
+\(A_{i+j}B_iB_j\) when \(i+j<n\) and \(-R B_{i+j-n}A_i A_j\) when \(i+j>n\). Every
+nonzero weight occurs with nonzero value. Since the quotient has dimension \(n-1\),
+these functionals are coordinates and weight zero contributes nothing. The program
+eliminates by total weight modulo \(n\).
+
+For these cyclic products, replacing \(i,j\) by \(n-i,n-j\) rescales the output of
+nonzero weight \(k\) by \(-\rho^{2k-n}\), with \(1\le k<n\). This follows from
+\(B_{n-i}=\rho^i A_i\) and \(A_{n-i}=\rho^{i-n}B_i\). It identifies the two matrix
+ranks in opposite total weights. Thus computation in residues \(0,\ldots,(n-1)/2\)
+suffices for odd \(n\), with multiplicity two off zero.
+
+\paragraph{A polynomial limit in genus sixteen.} In the same calculation set \(n=15\)
+and use the fields and generators of Section~7 at 3 and 5. The reduced matrix has cohomology
+dimensions 5 and 11 respectively, giving upper bounds on the corresponding smooth
+generic dimensions. Here \(p\mid n\), so the distinct-roots argument would be invalid.
+We justify the specialization without treating repeated roots as nodes.
+
+Let \(f\) vary among monic degree-\(n\) polynomials, put \(f_\rho(t)=\rho^n
+f(t/\rho)\), and for general \(f\) glue \(0\sim\infty\) and the roots of \(f\) to
+their \(\rho\)-multiples. The canonical numerators in the frame \(dt/(t f f_\rho)\)
+are
+\[
+        f f_\rho,\qquad t^i(f_\rho-\rho^{n-i}f),\quad 1\le i\le n.
+\]
+The latter differentials are differences of \(t^{i-1}dt/f(t)\) and its transport by
+dilation. Their residues are opposite on the pairs and the potential simple pole at
+infinity cancels even for \(i=n\). They form a basis by evaluating at the distinct
+roots, together with \(dt/t\). Specialize the numerators to \(f=t^n-1\). They remain
+independent and the first and last become \(P,(1-R)v\), without common zeros. The
+other entries become exactly \(S_i\). All expressions are polynomial in the
+coefficients of \(f\).
+
+The products of the first and last forms with the basis span a space of dimension
+\(2g-1\) at the limit by coprimality and the degree bound. The full product space has
+dimension at most \(3g-3\) there, since this is a rank upper bound on the dense open
+set. The \(n-1=g-2\) functionals above vanish on the first space and take independent
+values on the products, as checked in the code. Consequently both ranks are constant
+on an open neighborhood of the limit. The degree-two quotient in this neighborhood is
+a vector bundle and the reduced matrix specializes to the one just computed. On the
+dense nodal open this is the regular-sequence reduction of the section ring,
+since the product space has dimension \(3g-3\) there. Upper semicontinuity of this
+finite matrix calculation and smoothing now give the bounds. Only the specialization
+of multiplication is used at \(f=t^n-1\).
+
+All the curves used for smoothing in this section are integral stable nodal curves. In
+particular through genus 15 the only pair for which these arguments leave generic
+vanishing undecided is \((12,2)\). The experiments in \cite[Table~1]{BS} predict the
+value one. Our witness proves the upper bound one and leaves zero possible.
+
+\section{Numerical checks and open cases}
+
+The accompanying program checks the finite ranks and identities used
+in the examples. The uniform assertions rely on the proofs above.
+In particular, the passage from the nodal curve to all smooth curves
+uses the exclusion of horizontal components in Section~5. At
+\((g,p)=(13,3)\) the ribbon has nullity \(48\) while the nodal curve
+has nullity zero, illustrating the risk of inferring generic
+nonvanishing from one special model.
+
+\paragraph{Integer identities.}
+For \(0\le q\le80\) the program compares the alternating sum \eqref{eq:9}
+with the closed formula \eqref{eq:4}, checks strict decrease, and tests
+summation by parts and the digit criterion at all primes through 83.
+It also checks the ranks in \eqref{eq:3}, the root bound of Lemma~\ref{thm:7}, the
+strand Euler characteristics in Lemma~\ref{thm:8} and Proposition~\ref{thm:9}, and the
+incidence inequalities in Theorem~\ref{thm:10}. The chain determinant recurrence
+and the residue relation are tested through thickness 81.
+
+\paragraph{Elementary divisors.}
+The program lifts the dilation matrix modulo \(p^5\). For an extension
+of degree \(r\), each entry becomes an \(r\)-by-\(r\) multiplication
+matrix on the power basis. After splitting off unit pivots it divides
+the residual matrix by \(p\) and continues at one less digit of precision.
+The remaining column count divided by \(r\) gives the number of elementary
+divisors of valuation at least \(1,2,\ldots\) in successive passes.
+The test requires that every pivot be certified within the available
+precision. The free complementary rows outside \(L_q\) do not affect
+finite elementary divisors.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+\(q\) & \(p\) & \(r\) & Nonzero layer counts & \(L(q,p)\) \\
+\midrule
+2 & 2 & 3 & 1 & 1 \\
+3 & 2 & 3 & none & 0 \\
+3 & 3 & 2 & 6 & 6 \\
+4 & 2 & 3 & 28, 18 & 46 \\
+4 & 3 & 2 & 10 & 10 \\
+5 & 2 & 4 & 64 & 64 \\
+5 & 3 & 2 & none & 0 \\
+5 & 5 & 2 & 120 & 120 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the five rows with \(q\le4\) the program also compares every layer to the
+uncompressed differential on the dilation surface over the same ring. In the basis
+indexed by a wedge and one last index, omit the column with last index strictly
+greater than all wedge entries. Each omitted column occurs with coefficient \(\pm1\)
+in exactly one exterior boundary and that boundary contains no other omitted column.
+This computes on a free complement of the boundaries. At fixed product weight \(i+j\)
+the two coordinates of a product are \(1,\rho^i+\rho^j\), since the third is
+\(\rho^{i+j}\) times the first. Reversing indices replaces the second coordinate by
+\(\rho^{g-i-j}\) times itself, and carries a boundary complement to another
+complement. The two reflected blocks therefore have the same elementary divisors. This
+tests the comparison on the ruling surface at higher precision, including both
+positive layers at \((g,p)=(11,2)\).
+
+\paragraph{Field calculations.}
+The full calculation checks all 132 entries of the first table in
+Section~7 both by the smaller matrices and by direct products on the
+three surfaces. It also uses principal parts on the nodal curves through
+genus ten and the alternative map of Proposition~\ref{thm:9} for the even nodal
+entries through genus fourteen. The five additional examples in
+Section~8 are reconstructed separately. The extended calculation
+includes all the genus-seventeen entries and both genus-sixteen
+polynomial limits. The accompanying documentation gives the precise
+coverage of each run.
+
+\paragraph{Open cases.}
+For even \(g=2h\), the critical linear map generally has more target than source
+dimensions after the forced boundaries are removed. Its maximal minors may vanish on a
+proper sublocus of codimension greater than one. The argument by a single determinant
+therefore does not settle even genera outside Proposition~\ref{thm:9} and the explicit
+examples. For example, the nodal calculations give generic vanishing at \(g=16\) in
+characteristics 2 and 7 but leave 3 and 5 undecided. A second question is the exact
+generic nullity at bad odd primes. Already \(L(4,2)=46\) while the genus 11 dilation
+nullity is 28. The determinant gives control over the sum of valuations and detects
+nonvanishing, but additional information is necessary to count invariant factors.
+Theorem~\ref{thm:10} also leaves special curves outside the linear growth range.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{AFPRW}
+\small
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem[A]{A}
+M.~Aprodu,
+\href{https://doi.org/10.4310/MRL.2005.v12.n3.a9}{Remarks on syzygies of \(d\)-gonal curves},
+\emph{Math. Res. Lett.} \textbf{12} (2005), nos.~2--3, 387--400.
+
+\bibitem[AFP]{AFP}
+M.~Aprodu, G.~Farkas and J.~Park,
+\emph{Counterexamples to Green's conjecture via \(E_6\)-covers},
+\href{https://arxiv.org/abs/2611.21197}{arXiv:2611.21197} (2026).
+
+\bibitem[AFPRW]{AFPRW}
+M.~Aprodu, G.~Farkas, \c{S}.~Papadima, C.~Raicu and J.~Weyman,
+\href{https://doi.org/10.1007/s00222-019-00894-1}{Koszul modules and Green's conjecture},
+\emph{Invent. Math.} \textbf{218} (2019), no.~3, 657--720.
+
+\bibitem[AFRW]{AFRW}
+M.~Aprodu, G.~Farkas, C.~Raicu and J.~Weyman,
+\href{https://doi.org/10.1007/s00029-023-00912-4}{Koszul modules with vanishing resonance in algebraic geometry},
+\emph{Selecta Math. (N.S.)} \textbf{30} (2024), no.~2, Art.~24.
+
+\bibitem[BS]{BS}
+C.~Bopp and F.-O.~Schreyer,
+\href{https://doi.org/10.1080/10586458.2019.1576082}{A version of Green's conjecture in positive characteristic},
+\emph{Exp. Math.} \textbf{30} (2021), no.~4, 475--480.
+
+\bibitem[DM]{DM}
+P.~Deligne and D.~Mumford,
+\href{https://doi.org/10.1007/BF02684599}{The irreducibility of the space of curves of given genus},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{36} (1969), 75--109.
+
+\bibitem[De]{De}
+A.~Deopurkar,
+\href{https://doi.org/10.1007/s00209-017-1930-z}{The canonical syzygy conjecture for ribbons},
+\emph{Math. Z.} \textbf{288} (2018), nos.~3--4, 1157--1164.
+
+\bibitem[ES]{ES}
+D.~Eisenbud and F.-O.~Schreyer,
+\href{https://doi.org/10.1007/s40306-018-00309-y}{Equations and syzygies of K3 carpets and unions of scrolls},
+\emph{Acta Math. Vietnam.} \textbf{44} (2019), no.~1, 3--29.
+
+\bibitem[F]{F}
+G.~Farkas, \emph{Syzygies and Koszul modules in geometry},
+\href{https://arxiv.org/abs/2602.22493}{arXiv:2602.22493} (2026).
+
+\bibitem[Fe]{Fe}
+M.~Fedorchuk, \emph{Gieseker--Petri and Green on a nodal projective line},
+\href{https://hexagonmath.org/2612.00456}{Hexagon 2612.00456} (2026).
+
+\bibitem[HR]{HR}
+A.~Hirschowitz and S.~Ramanan,
+\href{https://doi.org/10.1016/S0012-9593(98)80013-X}{New evidence for Green's conjecture on syzygies of canonical curves},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{31} (1998), no.~2, 145--152.
+
+\bibitem[P]{P}
+J.~Park,
+\href{https://doi.org/10.2140/ant.2025.19.1029}{Syzygies of tangent-developable surfaces and K3 carpets via secant varieties},
+\emph{Algebra Number Theory} \textbf{19} (2025), no.~5, 1029--1048.
+
+\bibitem[RS]{RS}
+C.~Raicu and S.~V.~Sam,
+\href{https://doi.org/10.1112/S0010437X21007703}{Bi-graded Koszul modules, K3 carpets, and Green's conjecture},
+\emph{Compos. Math.} \textbf{158} (2022), no.~1, 33--56.
+
+\bibitem[RV]{RV}
+C.~Raicu and K.~VandeBogert,
+\href{https://doi.org/10.1090/jams/1071}{Stable sheaf cohomology on flag varieties},
+\emph{J. Amer. Math. Soc.} \textbf{39} (2026), no.~4, 985--1026.
+
+\bibitem[V]{V}
+C.~Voisin,
+\href{https://doi.org/10.1112/S0010437X05001387}{Green's canonical syzygy conjecture for generic curves of odd genus},
+\emph{Compos. Math.} \textbf{141} (2005), no.~5, 1163--1190.
+\end{thebibliography}
+\end{document}

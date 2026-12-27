@@ -1,0 +1,36 @@
+{
+  "title": "The arithmetic of the middle canonical syzygy in odd genus",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let g = 2k + 1 be an odd genus at least five and let p be a prime. We determine the support of the middle linear Koszul group of smooth canonical curves in characteristic p. If the prime-to-p part of k is less than p, this support consists precisely of curves carrying a pencil of degree at most k + 1. Otherwise the group is nonzero on every smooth curve of genus g. The first genus of generic failure is 2p + 3.</p><p>We compute the vertical multiplicity of the syzygy divisor using an integral determinant on a Grassmannian. A rational nodal curve realizes the relevant kernel, and specialization of pencils excludes every horizontal component through that point. The argument also gives sufficient vanishing criteria in even genus and for curves satisfying linear growth.</p>",
+  "keywords": [
+    "Green's conjecture",
+    "canonical syzygies",
+    "Koszul cohomology",
+    "positive characteristic",
+    "moduli of curves"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/positive-characteristic-green-syzygy-odd-genera",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
