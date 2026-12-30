@@ -252,6 +252,16 @@ def digit_good(q, p):
     return r < p
 
 
+def row_exponent(q, p):
+    k = q + 1
+    b = k // (p ** valuation(k, p))
+    exponent = 0
+    while b >= p:
+        b //= p
+        exponent += 1
+    return exponent
+
+
 def heights(q):
     for j in range(1, q // 2 + 1):
         v = (q - 2 * j + 1) * C(2 * j, j - 1) * C(2 * q + 2 - 2 * j, q - j)
@@ -349,6 +359,7 @@ def check_coefficients():
             83,
         ]:
             A = [valuation(C(q, j), p) for j in range(1, len(B))]
+            assert max(A, default=0) == row_exponent(q, p)
             val = det_length(q, p)
             assert val == sum(x * (b - c) for x, b, c in zip(A, B, B[1:]))
             assert (
@@ -530,6 +541,27 @@ def hilbert_W(d, e, p, r):
     return (d + 1) * C(d + e + 1, d) - C(d + e + 2, d) - rank
 
 
+def check_binary_system():
+    """All coefficients one in (17). This system is not a curve model."""
+    d, q = 8, 6
+    F = field(2)
+    c = {pair: 1 for pair in combinations(range(d + 1), 2)}
+    nullities = []
+    size = z = 0
+    for w, mult, data in blocks(d, q):
+        assert w == len(nullities) + 1
+        loss = len(data) - gauss(matrix(data, c, F[1]), F)
+        nullities.append(loss)
+        size += mult * len(data)
+        z += mult * loss
+    assert nullities == [0] * 15 + [
+        1, 1, 2, 3, 5, 5, 7, 7, 10, 9, 12, 11, 15, 13, 17, 16, 21
+    ]
+    assert size == 45045 and z == 289
+    assert row_exponent(q, 2) == 2 and det_length(q, 2) == 390
+    print("Binary system", size, size - z, z, flush=True)
+
+
 def check_table(full_direct=False):
     for p, r, b in FIELDS:
         F = field(p, r)
@@ -558,7 +590,9 @@ def check_table(full_direct=False):
                     if g % 2:
                         q = h - 1
                         assert (z == 0) == digit_good(q, p)
-                        assert z <= det_length(q, p)
+                        assert z <= det_length(q, p) <= row_exponent(q, p) * z
+                        if p == 2 or h % 2 == 0:
+                            assert (z - h * h * C(2 * h, h) // (h + 1)) % 2 == 0
                         if q == p:
                             assert z == C(2 * p, p - 2)
                     else:
@@ -809,10 +843,12 @@ def main():
         (5, 5, 2),
     ]:
         layers = lifted_test(q, p, r)
+        assert not any(layers[row_exponent(q, p):])
         assert layers[0] == TABLE["N"][2 * q - 2][[2, 3, 5, 7].index(p)]
         if q <= 4:
             assert layers == lifted_test(q, p, r, direct=True)
         print("DVR check", q, p, layers, "length", sum(layers), flush=True)
+    check_binary_system()
     check_table("--full-direct" in sys.argv)
     other_nodes()
     assert field(5, 2)[5] == 8

@@ -9,6 +9,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{seriesprop}{Proposition}
 \DeclareMathOperator{\Cliff}{Cliff}
 \DeclareMathOperator{\gon}{gon}
 \DeclareMathOperator{\coker}{coker}
@@ -30,32 +31,36 @@
 \maketitle
 
 \begin{abstract}
-Let \(g=2k+1\ge 5\) and let \(p\) be prime. We determine the support of
-\(K_{k,1}(C,\omega_C)\) on the moduli space of smooth curves in characteristic
-\(p\). If the prime-to-\(p\) part of \(k\) is less than \(p\), the support
-is the locus of curves with a pencil of degree at most \(k+1\).
-Otherwise it is the entire space. The first genus in which the generic
-Green vanishing fails is \(2p+3\). We compute the vertical multiplicity
-of the syzygy divisor by evaluating an integral Koszul determinant on a
-Grassmannian. A rational nodal curve realizes this determinant and excludes
-every horizontal component through the test point. The same method yields
-a positive-characteristic linear growth criterion.
+For every odd genus \(g=2k+1\ge3\) and every prime \(p\), we determine
+the support of \(K_{k,1}(C,\omega_C)\) in characteristic \(p\).
+On smooth curves it is the locus of gonality at most \(k+1\) if the
+prime-to-\(p\) part of \(k\) is less than \(p\), and the entire moduli
+space otherwise. The first failure of generic Green vanishing occurs
+in genus \(2p+3\). We compute the vertical multiplicity of the syzygy
+divisor by an integral Koszul determinant on a Grassmannian. After
+removing this multiplicity, the support on integral stable curves
+consists of curves admitting a pencil of degree at most \(k+1-s\)
+after normalizing some \(s\ge0\) nodes. A determinant of consecutive
+evaluations excludes all such pencils at a rational nodal test curve.
 \end{abstract}
 
 \section{The support of the middle syzygy}
 
-In genus nine the nodal construction of Section~4 gives six middle
-syzygies in characteristic three and none in characteristic two.
-Smoothing proves generic vanishing in characteristic two. In characteristic
-three it gives only an upper bound of six. We show that a syzygy survives
-by determining which components of the syzygy divisor pass through the
-nodal curve.
+A smoothing of a nodal curve with six middle syzygies gives an upper
+bound of six on the general curve. Why should even one survive?
+This is the issue in genus nine in characteristic three, and in
+infinitely many odd genera at each prime. We compute the order of a
+determinant at a nodal curve and show that its entire order there
+comes from the characteristic. The same calculation distinguishes
+the primes for which the general curve has no middle syzygies.
 
 We work over algebraically closed fields in geometric statements. Curves
 are connected and projective. A pencil consists of a line bundle and a
-two-dimensional space of sections. We allow base points, which can be
-removed when the degree is bounded above. For a smooth or integral nodal
-curve \(C\) set \(V=H^0(C,\omega_C)\) and \(R_j=H^0(C,\omega_C^j)\).
+two-dimensional space of sections. We allow base points. On smooth
+curves we may remove them when bounding the degree from above.
+A base point at a node may require a partial normalization, as in
+Section~5.1. For a smooth or integral nodal
+curve \(C\) set \(V=H^0(C,\omega_C)\) and \(R=\bigoplus_{j\ge0}R_j\), where \(R_j=H^0(C,\omega_C^j)\).
 Write \(K_{i,j}=K_{i,j}(C,\omega_C)\) for the middle homology of
 \[
  \bigwedge^{i+1} V\otimes R_{j-1}\longrightarrow
@@ -69,18 +74,36 @@ For \(g=2k+1=2q+3\), the \emph{digit condition} on \(q\ge0\) at \(p\) is
  k=q+1=bp^a,\qquad a\ge 0,\quad 1\le b<p .
 \end{equation}
 
+Let \(\mathcal I_g\) be the stack of geometrically integral stable
+curves of genus \(g\). Write \(\mathcal P_{k+1}\) for the locus in
+\(\mathcal I_{2k+1}\) of curves having a partial normalization at some
+\(s\ge0\) nodes with a pencil of degree at most \(k+1-s\). We allow
+\(s=0\). On smooth curves this is exactly the locus of gonality at
+most \(k+1\).
+
 \begin{theorem}\label{thm:1}
-Let \(g=2q+3\ge3\) and work in characteristic \(p>0\).
-If \eqref{eq:1} holds, then \(K_{k,1}=0\) for a general smooth curve of genus \(g\).
-For \(g\ge5\) the support on smooth curves is given set-theoretically by
+Let \(g=2k+1\ge3\) and work in characteristic \(p>0\).
+On \(\mathcal I_g\) the support is given set-theoretically by
 \[
  \{[C]:K_{k,1}(C,\omega_C)\ne0\}
  =
  \begin{cases}
-  \{[C]:\gon(C)\le k+1\} & \text{if \eqref{eq:1} holds},\\
-  \mathcal M_g & \text{if \eqref{eq:1} fails}.
+  \mathcal P_{k+1} & \text{if \eqref{eq:1} holds},\\
+  \mathcal I_g & \text{if \eqref{eq:1} fails}.
  \end{cases}
 \]
+In particular the general smooth curve has \(K_{k,1}=0\) exactly
+under \eqref{eq:1}. Over \(\mathbb Z_{(p)}\) the determinant of
+Lemma~\ref{thm:8} has vertical multiplicity \(L(q,p)\) given by
+\eqref{eq:4}. After division by \(p^{L(q,p)}\), its zero set on the
+special fiber is \(\mathcal P_{k+1}\) in both cases. The full
+divisor on \(\mathcal I_g\) over \(\mathbb Z_{(p)}\) is
+\[
+  \operatorname{div}(\det\Delta)=k\,\overline{\mathcal H}_{k+1}
+                      +L(q,p)\,[\mathcal I_{g,\mathbb F_p}],
+\]
+where \(\overline{\mathcal H}_{k+1}\) is the reduced closure of the
+smooth characteristic-zero locus of gonality at most \(k+1\).
 \end{theorem}
 
 Equivalently, the generic vanishing holds precisely when every entry in
@@ -155,31 +178,43 @@ Thus \(P_q<q+1<2P_q\), so \(P_q\) belongs to \(\mathcal B_g\).
 Aprodu, Farkas, Papadima, Raicu and Weyman
 \cite[Theorems~1.2 and 5.2--5.4, \S5.9]{AFPRW} used the tangent
 surface to prove generic vanishing for \(p\ge(g+2)/2\).
-Raicu and Sam \cite{RS} obtained the bound
-\(p\ge\lfloor(g-1)/2\rfloor\) using K3 carpets. The experiments of
-Eisenbud and Schreyer \cite[Remark~5.2]{ES} and Bopp and Schreyer
-\cite[Table~1 and Remark~2.1]{BS} distinguish extra syzygies on examples
-from failure at the generic point. Formula \eqref{eq:2} recovers precisely the
-odd-genus exceptions in the latter table through genus fifteen.
-The proposed generic dimensions are a separate question.
+Raicu and Sam \cite[Theorem~1.5]{RS} obtained the bound
+\(p\ge\lfloor(g-1)/2\rfloor\) using K3 carpets. In particular they cover
+the full positive range preceding the first failure in
+Corollary~\ref{thm:2}. The failures in genera seven and nine at \(2\)
+and \(3\), respectively, were known, including the generic dimensions
+one and six \cite[Introduction]{BS}. The experiments of Eisenbud and
+Schreyer \cite[Remark~5.2]{ES} and Bopp and Schreyer
+\cite[Table~1 and Remark~2.1]{BS} give predictions in higher genera.
+Formula \eqref{eq:2} recovers precisely the odd-genus exceptions in
+that table through genus fifteen. It does not compute all the
+generic dimensions.
 
-Farkas \cite[Question~5.5]{F} asks which small characteristics cause
-failure and how this relates to Koszul modules. For \(n=3+p^a\),
-Raicu and VandeBogert \cite[Theorem~7.1]{RV} already give nonvanishing
-in degree \(2n-8\) for the modules considered here, hence also in
-degree \(n-3\) when \(n\ge5\). Passing from such a module to all
-smooth curves requires a geometric argument. We retain the vertical
-multiplicity in an integral determinant calculation, building on the
-characteristic-zero comparison of divisors in
-\cite[\S3]{AFRW} and \cite[\S2.4]{F}.
+Farkas \cite[Question~5.5]{F} asks about small characteristics and
+failure for every curve. We determine universal \emph{middle
+nonvanishing} in odd genus. This implies failure of the predicted
+vanishing for curves of maximal Clifford index, with the qualification
+for smaller index in Section~1.1. The connection to Koszul modules
+asked for in the same question is especially visible when
+\(n=3+p^a\), \(a\ge1\). Raicu and VandeBogert
+\cite[Theorem~7.1(ii)]{RV} give nonvanishing in degree \(2n-8\) for
+the modules with zero resonance and \(\dim W=2n-3\) considered
+here, hence also in degree \(n-3\). We compute the determinant in
+degree \(n-3\) for all \(n\), retaining the vertical multiplicities in
+the divisor comparison of \cite[\S3]{AFRW} and \cite[\S2.4]{F}.
 
 Our test curve comes from Fedorchuk's dilation of a nodal projective
 line \cite[\S\S4--5]{Fe}, building on Park's secant construction
 \cite[\S3]{P}. Fedorchuk proves Green vanishing there in characteristic
 zero and treats the Gieseker--Petri theorem in arbitrary
-characteristic \cite[Theorem~1.1]{Fe}. Our numerical bound on linear
-series follows independently from a determinant of consecutive
-evaluations. We compare the linear strand with an explicit kernel over the
+characteristic \cite[Theorems~1.1 and 1.2]{Fe}. We need only a numerical
+bound on linear series. We prove it directly for every choice of
+disjoint dilation pairs in the specified order range. Each retained
+pair contributes \(a-1\) zeros to a determinant of \(a\) consecutive
+evaluations. Releasing a pair costs one degree and lowers the degree
+bound for this determinant by \(a\). The same calculation yields the
+expected dimension of linear series on every partial normalization
+in this range (Section~4.2). We compare the linear strand with an explicit kernel over the
 residue field and over every truncated unramified valuation ring.
 The distinction between models matters even for generic vanishing.
 At \(g=2p^a+1\) with \(a\ge2\) the tangent surface has an extra
@@ -192,6 +227,9 @@ one along the lift \(x=0\), although \(p\) does not divide \(x+p\).
 We use the characteristic-zero description of the syzygy divisor on
 smooth curves to turn the analogous question into a problem about limits
 of pencils. Lemma~\ref{thm:7} rules out every such limit at our nodal curve.
+For the reverse inclusion, even at a bad prime, we lift a separable
+map on the normalization and reglue pairs in its fibers. The
+resulting lift retains the nodes and has a middle syzygy.
 
 For a special curve the middle group alone need not decide Green's
 conjecture. Theorem~\ref{thm:10} treats curves satisfying a linear
@@ -298,22 +336,36 @@ divisors. It can acquire a kernel on the special fiber. Thus \(T\) is torsion, a
 middle bundle after twisting by \(-1-h\) is acyclic. All columns with \(i\ge n\) are
 acyclic rationally. This proves invertibility over the fraction field.
 
-For a complex with finite-length cohomology let \(\chi_\ell\) mean its alternating sum
-of lengths. A derived \(A\)-dual changes the sign of \(\chi_\ell\), since
-finite-length modules over a DVR have only \(\operatorname{Ext}^1(-,A)\), of the same
-length. The even shift in Serre duality preserves the sign. Sequence \eqref{eq:7}
-contributes a second minus sign. Consequently
+It is useful to keep the other columns together. Write
+\(C=\coker\Phi_{W,q}\) and, for a sheaf \(P\) on \(G\), set
 \[
-             \chi_\ell(F_q(1-i))=\chi_\ell(T(-1-h)).
+ \mathcal K(P)^{-h}=\bigwedge^h W\otimes P(-1-h),
+                 \qquad 0\le h\le q ,
 \]
-The two rightmost columns form a subcomplex. Its cohomology after derived global
-sections is the cokernel of \eqref{eq:3} in degree zero, of length \(L(q,p)\). The quotient has torsion
-cohomology column by column, and its column at \(i=m-h\) has sign \((-1)^{m-h}\). The
-full complex has Euler characteristic zero. Since \(m\) is odd, additivity gives
+with the Koszul differential and zero terms elsewhere. We claim that
+\(R\Gamma(\mathcal K(T))\) is concentrated in degree zero, where it
+is \(\operatorname{Ext}^1_A(C,A)\) up to a free line.
+
+Indeed the two rightmost columns form a subcomplex with derived
+global sections \(C\) in degree zero. Since the full complex resolves
+zero, the quotient gives \(C[1]\). Its derived \(A\)-dual is
+\(\operatorname{Ext}^1_A(C,A)[-2]\), since \(C\) has finite length.
+On the other hand, dualizing the quotient by relative Serre duality
+gives \(R\Gamma(\mathcal K(D^q Q))[-1]\) up to a free line. In fact
+the column indexed by \(i=m-h\) moves to degree
+\(i-(2n-4)=1-h\), and the exterior pairing identifies the dual
+differential with the Koszul differential up to signs. The intermediate
+acyclic columns can be discarded. By \eqref{eq:7} and the acyclicity
+of every term of \(\mathcal K(S^q Q)\), this last complex is
+\(R\Gamma(\mathcal K(T))[-2]\), proving the claim.
+
+Over a DVR, \(C\) and \(\operatorname{Ext}^1_A(C,A)\) have the same
+elementary divisors. In particular every scalar annihilating \(T\)
+annihilates \(C\). Taking the alternating sum \(\chi_\ell\) of
+cohomology lengths gives
 \begin{equation}\label{eq:8}
               L(q,p)=\sum_{h=0}^{q}(-1)^h\binom mh\chi_\ell(T(-1-h)).
 \end{equation}
-This step computes a length, without any degeneration assumption on a spectral sequence.
 
 \emph{Counting the weights.} Put \(a_j=v_p\binom qj\). Pull \eqref{eq:7} to the flag.
 The filtration by the number \(j\) of factors from \(J\) is preserved, with the
@@ -370,8 +422,42 @@ coefficient. Adding one to \(q\) translates this digit pattern into \eqref{eq:1}
 case \(q=0\) is immediate.
 \end{proof}
 
-At the first exceptional genus we can compute the nullity itself.
-For this we work directly on the special fiber.
+\paragraph{The integral divisor.}
+For \(q\ge1\) this also computes the content of the universal
+determinant. On the Grassmannian of \(m\)-planes \(W\) over
+\(\mathbb Z\), let \(\mathcal R\) be the reduced closure of the
+characteristic-zero divisor where the system has a base point.
+Then
+\[
+ \operatorname{div}(\det\Phi_{W,q})=(n-2)\mathcal R
+                   +\sum_p L(q,p)\,[\operatorname{Gr}(m,\textstyle\bigwedge^2 U)_{\mathbb F_p}].
+\]
+Indeed the horizontal equality is the divisor comparison in
+\cite[Theorem~3.4]{AFRW}. The generic
+point of each prime fiber has a base-point-free system, since a
+general collection of \(m\) hyperplanes misses a variety of dimension
+\(m-1\). Its local ring is a DVR with uniformizer \(p\), so
+Theorem~\ref{thm:3} gives the remaining coefficients.
+
+\paragraph{Bounds on elementary divisors.}
+Put \(E=\max_{0\le j\le q}v_p\binom qj\). For every base-point-free
+system in Theorem~\ref{thm:3}, the cokernel over \(A\) is killed by
+\(p^E\), since this holds in each frame of \(T\). Thus for the
+nullity \(z\) after reduction,
+\[
+             z\le L(q,p)\le E z .
+\]
+In fact, if \(q+1=bp^a\) with \(p\nmid b\), then
+\(E=\lfloor\log_p b\rfloor\) by Farhi's binomial lcm identity
+\cite{Fa}. To see this directly, put \(r=\lfloor\log_p(q+1)\rfloor\).
+In the factorial formula for \(v_p\binom qj\), a power \(p^i\)
+contributes one exactly when \(j\bmod p^i>q\bmod p^i\).
+Only \(a<i\le r\) can contribute, and \(j=p^r-1\) attains all of
+them. Thus whenever \(b<p^2\) we have \(z=L(q,p)\) for every
+base-point-free system over the field, by lifting. Section~7.1
+exhibits two base-point-free systems with \(E=2\) and different nullities.
+For \(q=p\), all the interior entries of the row have valuation one,
+so \(L(p,p)=B_1\). We give a direct proof on the special fiber as well.
 
 \begin{proposition}[The first obstruction]\label{thm:4}
 For \(q=p\) and \(W\) base-point-free over the field, both the kernel and the cokernel
@@ -733,6 +819,76 @@ holds by the choice of \(\rho\). The nonzero divided difference would
 have at least \(g-s\) zeros and degree at most \(2(q+2-s)-2<g-s\).
 \end{proof}
 
+\paragraph{Linear series on partial normalizations.}
+The same determinant controls the dimension of the space of
+linear series. The existence argument supplies the pencil we smooth
+below.
+
+\begin{seriesprop}
+Retain any \(N\) of the nodes of \(X\), normalizing the others.
+For \(a\ge2\) and \(d<\operatorname{ord}(\rho)\), the space of
+degree-\(d\) line bundles on this partial normalization with a chosen
+\(a\)-plane of sections is empty if
+\[
+                 \beta=a(d-a+1)-(a-1)N
+\]
+is negative. Otherwise it is nonempty of pure dimension \(\beta\),
+and the series with no base point at a node are dense.
+\end{seriesprop}
+
+\begin{proof}
+We may assume \(d\ge a-1\). Compactify the gluing parameters by
+working in \(\operatorname{Gr}(a,P_d)\times(\mathbb P^1)^N\).
+At the \(i\)-th pair require
+\[
+        (x_i\ell_i+y_i m_i)|_{\Lambda}=0,\qquad [x_i:y_i]\in\mathbb P^1,
+\]
+where \(\ell_i,m_i\) are the two evaluations in fixed frames.
+The open locus where every \(x_i y_i\ne0\) parametrizes the desired
+series, since the pullback line bundle is \(\mathcal O(d)\) and
+its scalar automorphisms do not change the gluing parameters.
+Each component of the incidence scheme has dimension at least
+\(\beta\) by the number of equations.
+
+First bound the dimension where all evaluation rows are nonzero.
+The plane determines the gluing parameters. The map
+\(\Lambda\mapsto[\mathcal W_\rho(\Lambda)]\) to the projective space
+of polynomials of degree at most \(a(d-a+1)\) is finite and onto.
+Its coordinates are linear in the Pl\"ucker coordinates with no
+common zero, so the pullback of \(\mathcal O(1)\) is ample and no
+fiber contains a curve. The dimensions agree. Divisibility by the
+product in Lemma~\ref{thm:7} imposes \((a-1)N\) independent linear
+conditions on the polynomial, or forces it to be zero. This gives
+the upper bound \(\beta\), even with repeated roots in the product.
+
+If exactly one row vanishes at \(b\) pairs and both rows vanish at
+\(t\) pairs, divide all sections by the corresponding \(b+2t\)
+distinct linear factors. The remaining pairs still impose
+proportionality. Applying the preceding bound with \(d-b-2t\)
+and \(N-b-t\), and restoring \(t\) free projective parameters,
+bounds this stratum by \(\beta-b-at\). Thus the asserted dimension
+and density follow whenever the incidence scheme is nonempty.
+
+Finally suppose \(\beta\ge0\). Allow the \(N\) pairs of linear
+functionals on \(P_d\) to vary arbitrarily. The incidence projects
+properly to this affine parameter space. We show that its image
+contains an open set. Fix a splitting \(P_d=\Lambda\oplus M\)
+and a basis \(e_1,\ldots,e_a\) of \(\Lambda\). Let \(c(i)\) cycle
+through \(1,\ldots,a\), choose \(\ell_i=e_{c(i)}^\vee\) extended
+by zero on \(M\), and take \(m_i\) general in \(M^\vee\), zero
+on \(\Lambda\). At \([x_i:y_i]=[0:1]\) the derivatives in \(x_i\)
+supply the \(c(i)\)-th equations. The other derivatives on a
+tangent vector \(T:\Lambda\to M\) are
+\[
+                    m_i(T e_j),\qquad j\ne c(i).
+\]
+For each \(j\) there are at most
+\(\lceil(a-1)N/a\rceil\le\dim M\) such functionals, so they are
+independent, simultaneously for all \(j\). The projection is smooth
+there by the relative Jacobian criterion. Its closed image therefore
+fills the parameter space, in particular for the evaluation pairs.
+\end{proof}
+
 \subsection{The Clifford index in both parities}\label{sec:clifford}
 
 Fix \(g\ge3\) and an algebraically closed field. For this subsection
@@ -759,30 +915,12 @@ produces pencils at the first possible degree. Set
 \[
    m=\lfloor(g+3)/2\rfloor,\qquad \epsilon=2m-2-g\in\{0,1\}.
 \]
-On the Grassmannian of two-planes in \(P_m\) the map
-\[
-   \Lambda\longmapsto [\mathcal W_\rho(\Lambda)]
-                \in\mathbb P_{\mathrm{lines}}(P_{2m-2})
-\]
-is given by linear forms in the Pl\"ucker coordinates without a common
-zero. The pullback of \(\mathcal O(1)\) is the ample Pl\"ucker bundle,
-so no fiber contains a curve. The map is therefore finite and, since
-both dimensions are \(2m-2\), surjective. Thus the locus
-\(\Sigma\) where the form vanishes at all \(b_j\) has dimension
-\(\epsilon\), being the inverse image of a linear space of that dimension.
-Every pencil of degree \(m\) on \(X\) pulls back to a plane in \(\Sigma\).
-In particular no such line bundle can have three independent sections,
-as their two-planes alone would give a surface in \(\Sigma\).
-
-Choose a form with roots precisely the \(b_j\) and, if \(\epsilon=1\),
-one additional general root. Take a plane above it. A base point at \(b_j\)
-would force a root at \(\rho^{-1}b_j\), and a base point at \(\rho b_j\)
-would force one at \(\rho b_j\). Both are excluded by disjointness of
-the pairs and the choice of the extra root. Hence the two evaluations
-at each pair are nonzero and proportional. Their ratios glue
-\(\mathcal O_{\mathbb P^1}(m)\) to a bundle on \(X\) with this pencil.
-Since each node excludes just one member, we can choose a divisor \(E\)
-in the smooth locus with \(h^0(\mathcal O_X(E))=2\).
+The proposition with \(N=g,\ d=m,\ a=2\) gives a space of
+pencils of dimension \(\epsilon\), including one with no base
+point at a node. No degree-\(m\) bundle can have three independent
+sections, as their two-planes alone would give a surface of pencils.
+Since each node excludes just one member of our pencil, we may take
+a divisor \(E\) in the smooth locus with \(h^0(\mathcal O_X(E))=2\).
 
 To see that the pencil deforms, order the points of \(E\) and vary them
 in the relative smooth locus of the smoothing, allowing repetitions.
@@ -797,10 +935,10 @@ the relative dualizing sheaf along \(E'\) is a map of bundles of ranks
 The rank is \(m-1\) at \(E\). After splitting off an invertible block of
 this size, the \(g-m+1\) remaining entries cut out the locus of rank at
 most \(m-1\). Its local dimension is at least \(2m-g=\epsilon+2\).
-On the special fiber every such divisor pulls back to the zero divisor
-of a member of a plane in \(\Sigma\). The pairs of a plane and a member
-form a \(\mathbb P^1\)-bundle over \(\Sigma\), and each divisor has finitely many
-orderings. Thus the special fiber has dimension at most \(\epsilon+1\).
+On the special fiber every such divisor is a member of a pencil
+as above. The choice of a member adds one parameter, and each
+divisor has finitely many orderings. Thus the special fiber has
+dimension at most \(\epsilon+1\).
 A component through \(E\) must dominate the base. This proves existence
 on the geometric generic fiber, hence on every smooth curve by the
 closedness in the proof of Lemma~\ref{thm:7}.
@@ -812,10 +950,10 @@ whose Clifford index is then one by convention.
 
 \section{The vertical divisor}
 
-We work on the open substack \(\mathcal I_g\) of geometrically integral
-stable curves. We use the smoothness of the stable-curve stack over
-\(\mathbb Z\), the irreducibility of its geometric fibers and the independent
-smoothing parameters for the nodes \cite{DM}. On the characteristic-zero
+We work on the open substack \(\mathcal I_g\) introduced in Section~1.
+We use the smoothness of the stable-curve stack over \(\mathbb Z\),
+the irreducibility of its geometric fibers and the independent
+smoothing parameters for the nodes \cite[\S\S1, 5]{DM}. On the characteristic-zero
 fiber of \(\mathcal I_g\) there is just one boundary divisor. It is the
 closure of the locus obtained by identifying two points on a smooth
 curve of genus \(g-1\). For related determinantal constructions on
@@ -830,7 +968,11 @@ where \(W^1_l(C)\) parametrizes degree-\(l\) line bundles with at least
 two sections. This is the support statement in the proof of
 Hirschowitz and Ramanan \cite[Theorem~6.2]{HR} together with Voisin's
 generic vanishing \cite{V}, stated explicitly in \cite[Theorem~1]{A}.
-It holds over any algebraically closed field of characteristic zero.
+In the notation of \cite{HR} the pencil degree is \(k+1\) here.
+The same implication in genus three follows from the plane quartic
+model of a nonhyperelliptic curve, since \(K_{1,1}\) consists of
+quadrics through the canonical image.
+The implication holds over any algebraically closed field of characteristic zero.
 Indeed, descend the curve to a finitely generated extension of
 \(\mathbb Q\) and embed that extension in \(\mathbb C\).
 The ranks of the Koszul differentials are unchanged by field extension.
@@ -879,12 +1021,119 @@ Its fiber kernel and cokernel are \(K_{k,1}\) and \(K_{k-1,2}\), dual up to a li
 Hence the ranks agree. This proves the assertion.
 \end{proof}
 
+\subsection{Pencils on partial normalizations}
+
+A pencil on a partial normalization produces a syzygy on the curve.
+We show that the curve also has a characteristic-zero lift with
+a syzygy in the same position.
+
+\emph{The scroll cycle.}
+Let \(Y\to C\) normalize \(s\) nodes of an integral stable curve
+of genus \(2k+1\). For \(i\ge1\) there is an injection
+\(K_{i,1}(Y,\omega_Y)\hookrightarrow K_{i,1}(C,\omega_C)\).
+Indeed canonical forms on \(Y\) are canonical forms on \(C\)
+with zero residues at the normalized nodes. Products also inject,
+as can be checked on the common smooth open. A vector-space
+retraction on linear forms induces a retraction on exterior
+comultiplications, so a cycle from \(Y\) that is a boundary on
+\(C\) was already a boundary on \(Y\).
+
+Take a pencil \(u,v\) in a line bundle \(L\) on \(Y\) of degree at
+most \(k+1-s\). Since \(Y\) has genus \(2k+1-s\),
+Riemann--Roch gives at least \(k+1\) independent sections \(t_0,\ldots,t_k\) of \(\omega_Y
+L^{-1}\). With \(x_i=u t_i,\ y_i=v t_i\), \(V_Y=H^0(Y,\omega_Y)\) and \(E=\langle x_i\rangle\), the usual
+scroll cycle is
+\[
+    \sum_{i=0}^k(-1)^i
+      (x_0\wedge\cdots\wedge\widehat{x_i}\wedge\cdots\wedge x_k)
+          \otimes y_i.
+\]
+The products \(x_i y_j=x_j y_i\) give cancellation in pairs. Some \(y_i\) lies outside
+\(E\), since otherwise multiplication by the nonconstant rational function \(v/u\)
+would preserve a nonzero finite-dimensional space of rational sections and would have
+an eigenvector. A boundary with exterior factor in \(\bigwedge^k E\) has its last
+factor in \(E\) as well. Indeed, in a basis extending one of \(E\), every exterior
+monomial of length \(k+1\) involving a vector outside \(E\) has a term still involving
+such a vector in the exterior factor after comultiplication. This term determines its
+original monomial uniquely. Projecting the cycle onto \(\bigwedge^k E\otimes(V_Y/E)\)
+thus proves it is not a boundary.
+
+In fact, writing \(r=h^0(Y,\omega_Y L^{-1})\), the scroll bound is
+\[
+       \dim K_{i,1}(C,\omega_C)\ge i\binom r{i+1}
+       \qquad (1\le i<r),
+\]
+in particular at least \(k\) for \(i=k\). For the usual smooth
+case see \cite{FK}. To check it here, take a basis of all \(r\)
+residual sections and form the two-row matrix with entries \(x_j,y_j\)
+over \(\operatorname{Sym} V_Y\). Each nonzero linear combination
+of the rows consists of \(r\) independent forms by integrality.
+Its rank-drop locus in \(V_Y^\vee\) is the union over \(\mathbb P^1\)
+of subspaces of codimension \(r\), so the ideal of maximal minors
+has grade at least \(r-1\). The Eagon--Northcott resolution
+\cite{EN} of the quotient is therefore exact and minimal, with
+linear ranks \(i\binom r{i+1}\). The quotient maps to the canonical
+ring of \(Y\), isomorphically in degrees zero and one. Linear cycles
+survive and the boundaries are unchanged, giving the bound by the
+injection above.
+
+\emph{Lifting the pencil locus.}
+Suppose \(C\in\mathcal P_{k+1}\) over an algebraically closed
+field of characteristic \(p\). Choose a partial normalization
+\(Y\) and pencil as above. On the full normalization \(D\) cancel the common divisor of the two sections pulled back from \(Y\).
+At each retained node the resulting map to \(\mathbb P^1\) identifies
+the two branches unless both original sections vanished at the node.
+Release all such base nodes as well. Each costs at least two points
+of the common divisor. Thus, updating \(s\) to count all released
+nodes, the degree is still at most \(k+1-s\). If the map is
+inseparable, take successive \(p\)-th roots of its rational function
+until it is separable. This preserves all remaining equalities of
+values and can only decrease the degree. Here we use that over a
+perfect field the kernel of the differential on a one-variable
+function field is the subfield of \(p\)-th powers.
+
+Write \(f:D\to\mathbb P^1\) for this separable map. We may lift
+\(D\) and \(f\) together over the Witt ring, allowing the branch
+locus to vary. To see this, embed \(D\) by a sufficiently positive
+line bundle as \(j:D\hookrightarrow\mathbb P^r\), with
+\(H^1(j^*\mathcal O(1))=0\). The normal bundle of \((j,f)\) fits
+in the exact sequence
+\[
+ 0\longrightarrow j^*T_{\mathbb P^r}\longrightarrow N_{(j,f)}
+   \longrightarrow\coker(T_D\xrightarrow{df} f^*T_{\mathbb P^1})
+   \longrightarrow0 .
+\]
+Indeed \(df\) is injective as a sheaf map, with torsion cokernel.
+The Euler sequence now gives \(H^1(N_{(j,f)})=0\). Hence the
+relative Hilbert scheme of \(\mathbb P^r\times\mathbb P^1\) over
+the Witt ring is smooth at the embedded curve. In the embedded
+lifting criterion, local regular equations lift over a small
+extension and their differences on overlaps give the obstruction
+in \(H^1(N_{(j,f)})\) tensored with the extension ideal.
+Henselian lifting and projection to the second factor give the
+asserted lift. The family is smooth by properness and openness of
+smoothness, with geometrically connected fibers by semicontinuity
+of \(h^0(\mathcal O)\). The degree stays constant.
+
+The lifted map is finite flat. It is proper with finite fibers on
+both curves, and flatness follows from the fiberwise criterion
+since each fiber map is finite flat between smooth curves.
+For each retained pair, lift its common value to a section of
+\(\mathbb P^1\). Both marked points lift over that section after
+a finite extension of the DVR. Indeed each special point of the
+finite flat inverse image lies on a component dominating the base,
+and normalizing that component gives the required extension. Take one common extension for the finitely many pairs and
+lift the released pairs freely by smoothness. All sections remain
+disjoint since their reductions are distinct. Gluing all pairs
+gives a nodal lift of \(C\). After normalizing the \(s\) released
+nodes on its generic fiber, the map descends across the other
+nodes and supplies a pencil of degree at most \(k+1-s\).
+The scroll cycle therefore forces the determinant to vanish on
+this lift. We need neither a lift of the original line bundle
+nor a smoothing of its map.
+
 \subsection{Proof of the support theorem}
 \begin{proof}[Proof of Theorem~\ref{thm:1}]
-In genus three, \(K_{1,1}\) is the space of quadrics containing the
-canonical image. A nonhyperelliptic curve is a plane quartic, so this
-space is zero. A hyperelliptic curve has a conic as canonical image.
-Assume henceforth that \(g=2k+1\ge5\).
 Work over \(\mathbb Z_{(p)}\), and let \(X\) be the characteristic-\(p\)
 dilation curve of Section~4. Its lift to characteristic zero has
 \(K_{k,1}=0\) by Proposition~\ref{thm:5}, Lemma~\ref{thm:6} and the fraction-field assertion
@@ -905,59 +1154,41 @@ pencil of degree at most \(k+1\) after finite extension by the support
 implication above. At any point of the closure we may realize this
 specialization over a discrete valuation ring. Indeed, on an
 \'etale chart localize the integral horizontal component at the point.
-In dimension one take its normalization. In higher dimension take
+In dimension one localize its normalization over the closed point. In higher dimension take
 the normalized blowup of the closed point of this local scheme and
 the local ring of a generic point of an exceptional divisor. These
 schemes are excellent, and the resulting trait has the required
 generic and special images. We may extend the fraction and residue
 fields as needed. Lemma~\ref{thm:7} excludes every such specialization at \(X\).
-This second exclusion uses the special curve itself and applies to
-all smoothings, independently of the lift used for the boundary.
+At an arbitrary point of the special fiber on a horizontal component,
+the same chain argument gives a pencil on a partial normalization,
+with the degree dropping by one for each released node. Existence
+descends to the geometric point in question, since the bundles
+and planes of sections of fixed degree on each partial normalization
+are parametrized by a scheme of finite type. Thus such
+points lie in \(\mathcal P_{k+1}\). Conversely, the lift constructed
+above at every point of \(\mathcal P_{k+1}\) has vanishing determinant
+on its characteristic-zero fiber, so the point lies on a horizontal
+component. This proves the assertion about the horizontal support,
+independently of the vertical multiplicity.
 
 \emph{The vertical component.}
-On a regular \'etale chart at a characteristic-\(p\) point write the
-local equation as \(f=p^\nu u\) with \(u\notin(p)\). Smoothness makes
-the quotient by \(p\) a regular local domain. If \(u\) is a nonunit,
-a minimal prime over \((u)\) has height one and avoids \(p\). It would
-give a horizontal branch. Thus at \(X\) the factor \(u\) is a unit.
-If \(\nu>0\), the determinant vanishes on a nonempty open part of the
-special fiber and hence on the entire geometric fiber by irreducibility.
+The special fiber is irreducible and reduced. If its multiplicity is
+\(\nu\), the determinant is locally \(p^\nu u\), with \(u\notin(p)\)
+in the regular local ring of an \'etale chart at a special point.
+Indeed the local quotient by \(p\) is regular and integral. If \(u\)
+is a nonunit, a minimal prime over \((u)\) has height one and avoids
+\(p\), hence gives a horizontal branch. At \(X\), therefore, \(u\)
+is a unit.
 
 At \(X\), Proposition~\ref{thm:5} and Lemma~\ref{thm:6} identify the kernel of \(\Delta\)
 with \(\ker\Phi_{W_{B_\rho},q}\). By Theorem~\ref{thm:3} this kernel is nonzero
-exactly when \eqref{eq:1} fails. In that case \(\nu>0\), which proves universal
-nonvanishing. If \eqref{eq:1} holds, the determinant is a unit at \(X\), so
-there is no vertical component anywhere over \(p\). Openness and
-smoothing give generic vanishing. At any smooth point of the special
-fiber where the determinant vanishes, the local argument produces
-a horizontal branch. The pencil on its generic curve specializes to a
-pencil on the smooth special curve by extension of the line bundle and
-upper semicontinuity. There are no chains on which to lose degree.
+exactly when \eqref{eq:1} fails. Equivalently \(\nu>0\) exactly in
+that case, forcing nonvanishing everywhere on the special fiber.
+Otherwise the support is precisely the horizontal support just
+computed, and openness and smoothing at \(X\) give generic vanishing.
 
-For the converse let \(u,v\) generate such a pencil in a line bundle \(L\).
-Riemann--Roch gives \(k+1\) independent sections \(t_0,\ldots,t_k\) of \(\omega_C
-L^{-1}\). With \(x_i=u t_i,\ y_i=v t_i\) and \(E=\langle x_i\rangle\), the usual
-scroll cycle is
-\[
-    \sum_{i=0}^k(-1)^i
-      (x_0\wedge\cdots\wedge\widehat{x_i}\wedge\cdots\wedge x_k)
-          \otimes y_i.
-\]
-The products \(x_i y_j=x_j y_i\) give cancellation in pairs. Some \(y_i\) lies outside
-\(E\), since otherwise multiplication by the nonconstant rational function \(v/u\)
-would preserve a nonzero finite-dimensional space of rational sections and would have
-an eigenvector. A boundary with exterior factor in \(\bigwedge^k E\) has its last
-factor in \(E\) as well. Indeed, in a basis extending one of \(E\), every exterior
-monomial of length \(k+1\) involving a vector outside \(E\) has a term still involving
-such a vector in the exterior factor after comultiplication. This term determines its
-original monomial uniquely. Projecting the cycle onto \(\bigwedge^k E\otimes(V/E)\)
-thus proves it is not a boundary.
-\end{proof}
-
-\subsection{Vertical multiplicity}
-For \(g\ge5\), the vertical multiplicity of the divisor of \(\det\Delta\)
-over \(p\) equals \(L(q,p)\) in \eqref{eq:4}. Indeed its local equation at
-\(X\) is a unit times \(p^\nu\), including the possibility \(\nu=0\).
+\emph{Vertical multiplicity.}
 The Witt family of Lemma~\ref{thm:6} factors through the chart by the
 henselian property and \'etaleness, so the pulled-back determinant
 has valuation \(\nu\). For every \(b\ge1\), Proposition~\ref{thm:5} and Lemma~\ref{thm:6}
@@ -971,13 +1202,127 @@ Taking \(b\) larger than every valuation for both maps gives
 \(\nu=v_p(\det\Phi_{W_{B_\rho},q})=L(q,p)\). The two presentations
 may have different sizes.
 
-This length need not equal the nullity. For example, at \((q,p)=(4,2)\)
-the determinant has valuation \(46\), whereas the dilation kernel has
-dimension \(28\). For a general smooth curve \(C\) of genus \(2p+3\), semicontinuity,
-Proposition~\ref{thm:4} and Theorem~\ref{thm:1} give
+\emph{Horizontal multiplicity.}
+It remains to identify the scheme structure in codimension one
+on the characteristic-zero smooth locus. Suppose first \(g\ge5\).
+The restriction map of \cite[Proposition~3.1 and proof of
+Theorem~6.2]{HR} has divisor \(k\) times the Hurwitz divisor
+in our notation. We check that it gives the same determinant.
+On the open set of curves without automorphisms use the canonical
+embedding in \(\mathbb P(V^\vee)\) (lines convention) and let \(M_P\)
+be the kernel of evaluation on this projective space. The bundle
+restricted in \cite{HR} is
 \[
- 1\le\dim K_{p+1,1}(C,\omega_C)\le\binom{2p}{p-2}.
+ (\textstyle\bigwedge^{k+1}M_P^\vee)(1)
+       \simeq(\textstyle\bigwedge^{k-1} M_P)(2)\otimes(\det V)^\vee ,
 \]
+since \(\det M_P=\det V\otimes\mathcal O(-1)\). Up to the common
+line, its sections on the curve give \(\ker d_2\) by evaluation.
+Its sections on projective space give \(\coker d_0\) by exactness
+of the degree-\((k+1)\) polynomial Koszul strand. Under these
+identifications restriction is precisely the map induced by
+\(d_1\). All identifications work in families, so the orders agree.
+The omitted automorphism locus has codimension at least two in
+these genera \cite[\S6]{HR}.
+
+In genus three \(\Delta\) is multiplication
+\(S^2 V\to H^0(\omega_C^2)\). Every smooth hyperelliptic curve
+in characteristic zero is a double cover of a plane conic \(Q=0\),
+branched in a divisor cut out by a quartic \(F\). Indeed quartics
+restrict onto binary octics on the conic. In weighted projective
+space with three variables of weight one and \(y\) of weight two,
+consider the family
+\[
+                   Q=t y,\qquad y^2=F .
+\]
+The central fiber is the given curve. It avoids the singular vertex,
+so the relative Jacobian criterion and properness give a smooth
+family near \(t=0\), with canonical bundle \(\mathcal O(1)\) by
+adjunction. Five quadrics complementary to \(Q\), together with
+\(y\), give a basis in degree two on the double cover and hence
+nearby. Thus the determinant has order one on this trait, proving
+multiplicity one.
+
+Since the boundary contributes no horizontal component, taking
+closures proves the divisor formula.
+This argument does not require the special fiber of the Hurwitz
+closure to be reduced.
+\end{proof}
+
+\subsection{Nullity and length}
+The comparisons modulo \(p^b\) identify all positive
+elementary-divisor valuations on the Witt lift of \(X\), by taking
+successive differences in \(b\). They do not determine the nullity
+on a general smooth curve. On the dilation example in Section~7 for
+\((q,p)=(4,2)\) the length is \(46\) while the nullity is \(28\).
+
+\emph{Off the horizontal divisor.}
+Let \(\mathcal U=\mathcal I_g\setminus\overline{\mathcal H}_{k+1}\)
+over \(\mathbb Z_{(p)}\), and write \(L=L(q,p)\). On its special
+fiber every curve satisfies
+\[
+                        \dim K_{k,1}\le L .
+\]
+Indeed, in a regular local chart split off a maximal invertible
+block of \(\Delta\). If the remaining square has size \(z\), its
+entries lie in the maximal ideal, so its determinant has order at
+least \(z\). But the determinant is a unit times \(p^L\), of order
+exactly \(L\) since \(p\) is a regular parameter.
+
+Equality on the general smooth curve in characteristic \(p\) is equivalent to
+\(p\,\coker\Delta=0\) on \(\mathcal U\). In that case equality holds
+throughout the special fiber of \(\mathcal U\), and the cokernel is
+a vector bundle of rank \(L\) there. Indeed, generic equality forces
+equality everywhere by semicontinuity and the bound above. The remaining
+block in each chart then vanishes modulo \(p\) since the special fiber
+is reduced. Dividing it by \(p\) gives an invertible matrix by the
+determinant formula. Conversely, if \(p\) kills the cokernel, every
+positive elementary-divisor valuation at the generic point of the
+special fiber is one, giving equality.
+
+\emph{A parity constraint.}
+For any integral stable curve \(C\) of genus \(2k+1\), \(k\ge2\),
+if \(k\) is even or the characteristic is two, then
+\[
+ \dim K_{k,1}(C,\omega_C)\equiv
+ (2k-1)\binom{2k-1}{k}-\binom{2k-1}{k+1}
+ =\frac{k^2}{k+1}\binom{2k}{k}\pmod 2 .
+\]
+Indeed choose two canonical forms \(A,B\) without common zeros.
+They form a regular sequence in the full section ring. Indeed \(A\) is
+regular by integrality, and if \(Bf=At\), the fractions \(f/A\)
+and \(t/B\) glue to a section of one degree lower. Taking their
+Koszul homology first reduces the calculation to
+\(S=R/(A,B)\) on \(D=S_1\) of dimension \(2k-1\).
+Multiplication identifies \(S_2\) with \(D^\vee\) after fixing
+\(S_3\simeq\mathbb F\), the ground field. In fact the connecting maps of
+\[
+ 0\to\omega_C^{j-2}\to(\omega_C^{j-1})^{\oplus2}
+                       \xrightarrow{(A,B)}\omega_C^j\to0
+\]
+identify \(S_2\) with the annihilator of \(A,B\) in \(H^1(\mathcal O_C)\)
+and \(S_3\) with \(H^1(\omega_C)\), compatibly with multiplication.
+
+Fix a volume form on \(D\). The middle differential now pairs
+\(\bigwedge^k D\otimes D\) with itself by exterior product and
+multiplication in \(S\). Interchanging the arguments gives the sign
+\((-1)^{k+1}\), by applying the Koszul differential to the zero
+exterior product of two \(k\)-vectors. Every basis tensor has
+zero self-pairing since its wedge and any face have a common
+factor. Thus in the indicated cases the form is alternating and
+has even rank. Subtracting the dimension of the boundaries proves
+the congruence. In particular the nullity is even for even \(k\).
+
+At the first failure \(L(p,p)=\binom{2p}{p-2}\) by \eqref{eq:4}.
+Thus for every integral stable curve of genus \(2p+3\) in characteristic \(p\)
+outside \(\mathcal P_{p+2}\), Theorem~\ref{thm:1} and the bounds above give
+\[
+  \dim K_{p+1,1}=
+   1\quad(p=2),\qquad
+  2\le\dim K_{p+1,1}\le\binom{2p}{p-2}\quad(p>2),
+\]
+with even dimension for \(p>2\). This includes the general smooth
+curve, since the test curve lies outside the horizontal divisor.
 
 \emph{An alternative proof at the first failure.} For \(q=p\) one can bypass the
 length formula entirely. In \eqref{eq:3} the dilation subspace has no resonance by the
@@ -997,10 +1342,8 @@ holds if either \(h-2\) or \(h-1\) satisfies \eqref{eq:1}.
 
 \begin{proof}
 A partial normalization induces an injection on \(K_{i,1}\) from the normalized curve
-to the original one. Indeed there are inclusions on canonical sections and their
-products, and a retraction of the inclusion on vector spaces induces a retraction on
-exterior comultiplications. Thus a boundary lying in the smaller middle term is a
-boundary there, without division by \(i+1\). If \(h-1\) satisfies \eqref{eq:1},
+to the original one by the exterior retraction in Section~5.1.
+If \(h-1\) satisfies \eqref{eq:1},
 normalize one pair on the good dilation example of genus \(2h+1\) and smooth the
 resulting curve.
 
@@ -1026,7 +1369,6 @@ This proves even-genus vanishing in particular when \(p\ge h-1\). The converse t
 Proposition~\ref{thm:9} fails, as shown by \((10,3)\) in Section~8. Thus the adjacent
 odd genera give only a sufficient test.
 
-\newpage
 \begin{theorem}[Linear growth]\label{thm:10}
 Let \(C\) be a smooth curve of genus \(u\) and gonality \(d\ge3\) in characteristic \(p>0\), with \(u\ge 2d-2\). Suppose
 \begin{equation}\label{eq:15}
@@ -1054,9 +1396,9 @@ the \(r-1\) point parameters bounds the stratum by \(j-2(r-1)\).
 Choosing a two-plane adds \(2(r-1)\).
 
 Glue \(t=u-2d+3\) general pairs on \(C\). The resulting integral nodal curve has genus
-\(2k+1\) with \(k=u-d+1\). Its syzygy divisor has no vertical component by
-\eqref{eq:15} and the proof of Theorem~\ref{thm:1}. If \(K_{k,1}\ne0\), the proof of
-Theorem~\ref{thm:1} and the chain argument of Lemma~\ref{thm:7} give a pencil of
+\(2k+1\) with \(k=u-d+1\). By \eqref{eq:15} and Theorem~\ref{thm:1}, nonvanishing of
+\(K_{k,1}\) on this nodal curve would give, after releasing \(s\)
+nodes and pulling back to \(C\), a pencil of
 degree at most \(k+1-s=d+\ell-1\) on \(C\), compatible with the \(\ell=t-s\) retained
 pairs. If \(\ell=0\) this is impossible. Otherwise the possible pencils have dimension
 at most \(\ell-1\) by the first paragraph and the finite union over degrees. For each
@@ -1069,6 +1411,9 @@ exclude it. The injection used in Proposition~\ref{thm:9} yields
 \(K_{k,1}(C,\omega_C)=0\), which propagates to all larger indices. A minimal pencil
 gives \(\Cliff(C)\le d-2\) whenever it is special with at least two residual sections,
 as follows from \(u\ge2d-2\). The vanishing therefore covers the conjectured range.
+It starts at the first possible index. The pencil has at least
+\(u-d+1\) residual sections, so the scroll bound of Section~5.1
+(which uses no parity assumption) gives \(\dim K_{u-d,1}\ge u-d\).
 \end{proof}
 
 \emph{Higher-dimensional Clifford series.} More generally, take any integer \(3\le
@@ -1087,7 +1432,6 @@ Aprodu, Farkas and Park have \(\dim W^1_6(C)=1\)
 from the growth hypothesis. Their general member has Clifford index
 four and \(K_{3,2}\ne0\) by \cite[Theorem~1.1]{AFP}.
 
-\clearpage
 \section{Three models for the critical group}
 
 Put \(h=\lfloor g/2\rfloor\), \(d=h+1\) and \(e=g-2-h\).
@@ -1177,6 +1521,26 @@ original is \(\rho^{d-i-j}\). For T and R the coefficient depends only on \(j-i\
 exterior sign under reversal is common. Thus it suffices to eliminate one block in
 each reflected pair.
 
+\paragraph{Variation at fixed determinant length.}
+Take \(q=6\), \(p=2\), \(d=8\), and first set every \(c_{ij}=1\) in
+\eqref{eq:17}. This system has no base point. For two polynomials
+of distinct leading degrees \(i<j\) the pairing of their wedge with
+column \(i+j\) is the product of their leading coefficients. Every
+pencil admits such a basis after any field extension. For the matrix
+with \(45045\) columns the nullities in weights \(1\) to \(15\) are
+zero, and in weights \(16\) to \(32\) they are
+\[
+ 1,\ 1,\ 2,\ 3,\ 5,\ 5,\ 7,\ 7,\ 10,\ 9,\ 12,\ 11,\ 15,\ 13,\ 17,\ 16,\ 21.
+\]
+These are finite binary eliminations in \texttt{check\_binary\_system}.
+Reflecting about weight \(32\) gives nullity \(289\), whereas the
+dilation system tabulated for genus fifteen has nullity \(315\)
+over the same algebraic closure. Both have length \(390\) and
+\(E=2\). Hence the numbers of elementary divisors of valuation two
+on their unramified lifts are \(101\) and \(75\), respectively.
+The first system is a Grassmannian example only. It gives no new
+bound on smooth curves.
+
 \paragraph{Nodal curve.} Use \(c_{ij}=\rho^j-\rho^i\), dropping the common unit
 denominator. For the four primes in order use
 \((p,r,b)=(2,5,5),(3,4,4),(5,3,7),(7,2,11)\). Write \(b=\sum b_i p^i\) and form the
@@ -1206,9 +1570,16 @@ the minors with rows \((z_0,\ldots,z_{g-2})\) and \((z_2,\ldots,z_g)\), with
 \]
 Indeed \(z_i=t^i(A+iB)\) parametrizes tangent lines on a dense chart, so in
 characteristic two the even and odd coordinates form the two strings with common ratio
-\(t^2\). The formula follows from the scroll resolution. The argument in
-\cite[Theorem~5.4 and \S5.9]{AFPRW} also gives the kernel formula with the full set of labels in \eqref{eq:17},
-\(c_{ij}=j-i\), in characteristic two. The program checks both descriptions. The known
+\(t^2\). The formula follows from the scroll resolution. The full set of labels in \eqref{eq:17} gives the same dimension
+for \(c_{ij}=j-i\), in agreement with \cite[Theorem~5.4 and \S5.9]{AFPRW}.
+Indeed the even labels vanish. To check independence of the odd
+columns over \(\operatorname{Sym}U\), evaluate the linear matrix
+\eqref{eq:3} at \(u_0=u_m=1\), all other variables zero, where
+\(m\) is the largest odd integer at most \(d\). Each odd row \(j\)
+selects label \(j\), and each even row \(i\) selects label \(m+i\).
+Together these cover all odd labels. Hence the kernel comes just
+from the \(d-1\) zero labels tensored with \(S^e U\), giving the
+displayed dimension. The program checks both descriptions. The known
 exact critical nonvanishing locus for T is \(2p\le g+1\) by \cite[Theorems 5.1--5.2
 and \S5.9]{AFPRW}, including the separate scroll case.
 
@@ -1253,6 +1624,10 @@ recurrence. For N the quadratic \(B^2\) coefficient follows from the \(A^2\)
 coefficient and the index sum. For T the \(AB\) coefficient follows in the same way.
 For R the two pure constants at even weight determine the nilpotent coefficient. These
 facts permit the shorter product vectors in \texttt{original\_surface}.
+Inversion on the parameter line preserves the unordered pairs in
+each family, including the double structure of the line \(x+y=0\).
+It reverses \(z_i\) and \(z_{g-i}\), so the direct matrices also
+have equal ranks in reflected weights.
 
 \section{Additional nodal curves}
 
@@ -1271,7 +1646,7 @@ difference between upper bounds and dimensions at a general point.
 \((12,2)\) & 7 & 1 & dimension at most 1 \\
 \((14,2)\) & 15 & 0 & vanishing \\
 \((14,5)\) & 36 & 0 & vanishing \\
-\((15,2)\) & 315 & 299 & dimension \(1\) to \(299\) \\
+\((15,2)\) & 315 & 299 & odd dimension \(\le299\) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1279,13 +1654,10 @@ difference between upper bounds and dimensions at a general point.
 For \((10,3)\) replace the first entry \(1\) of the branch list by \(\rho^{20}\),
 keeping its partner \(\rho\). The direct residue calculation applies.
 
-For the remaining cases we use reduction by two canonical sections \(A,B\) without
-common zeros. In the full section ring these form a regular sequence. Indeed \(A\) is
-regular by integrality, and if \(Bf=At\), then \(f/A=t/B\) is a global section in
-degree one lower by gluing on the two nonvanishing opens. A negative power has no
-sections. Taking the Koszul homology of these two forms first reduces the linear
-calculation to the quotient with \(g-2\) linear coordinates and degree-two dimension
-\(3g-3-(2g-1)=g-2\).
+For the remaining cases reduce by two canonical sections \(A,B\)
+without common zeros as in Section~5.3. This gives \(g-2\) linear
+coordinates and degree-two dimension \(3g-3-(2g-1)=g-2\) in either
+parity.
 
 \paragraph{Frobenius orbits in characteristic two.} An integer denotes a binary
 polynomial, bit \(j\) being the coefficient of degree \(j\). Let \(\theta\) be the
@@ -1400,8 +1772,9 @@ nonvanishing from one special model.
 \paragraph{Integer identities.}
 For \(0\le q\le80\) the program compares the alternating sum \eqref{eq:9}
 with the closed formula \eqref{eq:4}, checks strict decrease, and tests
-summation by parts and the digit criterion at all primes through 83.
-It also checks the ranks in \eqref{eq:3}, the root bound of Lemma~\ref{thm:7}, the
+summation by parts, the maximum row valuation and the digit
+criterion at all primes through 83.
+It also checks the ranks in \eqref{eq:3}, the pencil inequality of Lemma~\ref{thm:7}, the
 strand Euler characteristics in Lemma~\ref{thm:8} and Proposition~\ref{thm:9}, and the
 incidence inequalities in Theorem~\ref{thm:10}. The chain determinant recurrence
 and the residue relation are tested through thickness 81.
@@ -1468,10 +1841,11 @@ proper sublocus of codimension greater than one. The argument by a single determ
 therefore does not settle even genera outside Proposition~\ref{thm:9} and the explicit
 examples. For example, the nodal calculations give generic vanishing at \(g=16\) in
 characteristics 2 and 7 but leave 3 and 5 undecided. A second question is the exact
-generic nullity at bad odd primes. Already \(L(4,2)=46\) while the genus 11 dilation
+generic nullity at exceptional primes in odd genus. Already \(L(4,2)=46\) while the tabulated genus 11 dilation
 nullity is 28. The determinant gives control over the sum of valuations and detects
 nonvanishing, but additional information is necessary to count invariant factors.
-Theorem~\ref{thm:10} also leaves special curves outside the linear growth range.
+The variation in Section~7.1 shows this distinction even among
+base-point-free systems with the same determinant length.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -1515,6 +1889,11 @@ A.~Deopurkar,
 \href{https://doi.org/10.1007/s00209-017-1930-z}{The canonical syzygy conjecture for ribbons},
 \emph{Math. Z.} \textbf{288} (2018), nos.~3--4, 1157--1164.
 
+\bibitem[EN]{EN}
+J.~A.~Eagon and D.~G.~Northcott,
+\href{https://doi.org/10.1098/rspa.1962.0170}{Ideals defined by matrices and a certain complex associated with them},
+\emph{Proc. Roy. Soc. London Ser. A} \textbf{269} (1962), 188--204.
+
 \bibitem[ES]{ES}
 D.~Eisenbud and F.-O.~Schreyer,
 \href{https://doi.org/10.1007/s40306-018-00309-y}{Equations and syzygies of K3 carpets and unions of scrolls},
@@ -1524,9 +1903,19 @@ D.~Eisenbud and F.-O.~Schreyer,
 G.~Farkas, \emph{Syzygies and Koszul modules in geometry},
 \href{https://arxiv.org/abs/2602.22493}{arXiv:2602.22493} (2026).
 
+\bibitem[Fa]{Fa}
+B.~Farhi,
+\href{https://doi.org/10.4169/000298909X474909}{An identity involving the least common multiple of binomial coefficients and its application},
+\emph{Amer. Math. Monthly} \textbf{116} (2009), no.~9, 836--839.
+
 \bibitem[Fe]{Fe}
 M.~Fedorchuk, \emph{Gieseker--Petri and Green on a nodal projective line},
 \href{https://hexagonmath.org/2612.00456}{Hexagon 2612.00456} (2026).
+
+\bibitem[FK]{FK}
+G.~Farkas and M.~Kemeny,
+\href{https://doi.org/10.1016/j.aim.2019.106810}{Linear syzygies of curves with prescribed gonality},
+\emph{Adv. Math.} \textbf{356} (2019), Art.~106810.
 
 \bibitem[HR]{HR}
 A.~Hirschowitz and S.~Ramanan,

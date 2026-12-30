@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-30",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "language": "eng",
   "creators": [
     {
@@ -17,7 +17,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Let g = 2k + 1 be an odd genus at least five and let p be a prime. We determine the support of the middle linear Koszul group of smooth canonical curves in characteristic p. If the prime-to-p part of k is less than p, this support consists precisely of curves carrying a pencil of degree at most k + 1. Otherwise the group is nonzero on every smooth curve of genus g. The first genus of generic nonvanishing is 2p + 3.</p><p>We compute the vertical multiplicity of the syzygy divisor using an integral determinant on a Grassmannian. A rational nodal curve realizes the relevant kernel, and specialization of pencils excludes every horizontal component through that point. The argument also gives sufficient vanishing criteria in even genus and for curves satisfying linear growth.</p><p>Version 1.1.0 proves the numerical bound for linear series by counting zeros of a determinant on the normalization of the nodal curve. Smoothing a pencil on the same curve gives the complementary bound on the Clifford index in both parities and every characteristic.</p>",
+  "description": "<p>Let g = 2k + 1 be an odd genus at least three and let p be prime. In characteristic p the middle canonical syzygy group of a smooth curve is nonzero precisely on the locus of gonality at most k + 1 if the prime-to-p part of k is less than p. Otherwise it is nonzero on every smooth curve of genus g. The first failure of generic Green vanishing occurs in genus 2p + 3.</p><p>An integral Koszul determinant on a Grassmannian computes the vertical multiplicity of the syzygy divisor. The horizontal part is k times the reduced closure of the characteristic-zero Hurwitz divisor. After the vertical multiplicity is removed, the support on integral stable curves is the locus of curves admitting a pencil of degree at most k + 1 - s on a partial normalization at s nodes, for some s including zero. We also give sufficient conditions for vanishing in even genus and for curves satisfying linear growth.</p><p>The first release is dated December 28, 2026. This source revision extends the support calculation to integral stable curves, bounds the elementary divisors of the Grassmannian map and determines the dimension of spaces of linear series on the dilation model in the stated degree range.</p><p>Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
   "keywords": [
     "Green's conjecture",
     "canonical syzygies",
