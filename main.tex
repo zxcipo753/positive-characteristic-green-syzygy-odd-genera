@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,footskip=30pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={The arithmetic of the middle canonical syzygy in odd genus},
   pdfauthor={Peiwei Wu and Qian Peng},
   pdfsubject={Green's conjecture for canonical curves in positive characteristic}}
@@ -107,14 +107,21 @@ ring over \(\operatorname{Sym}V\), the least possible degree at step
 of degree \(i+2\) at step \(i+1\) would have zero differential by
 minimality, contradicting exactness and minimality at that step.
 
-For completeness, the general curve has Clifford index
-\(\lfloor(g-1)/2\rfloor\). For a contributing bundle \(L\) put
-\(a=h^0(L)\), \(b=h^0(\omega_C L^{-1})\). Gieseker--Petri in arbitrary
-characteristic \cite[Theorem~1.1]{Fe} gives \(ab\le g\). Since
-\(a,b\ge2\), we have \(2(a+b)-4\le ab\), and Riemann--Roch gives
-\(g+1-a-b\ge\lfloor(g-1)/2\rfloor\). The opposite bound follows
-from the existence of a pencil of degree at most \(\lfloor(g+3)/2\rfloor\),
-with the usual low-genus convention.
+For \(g\ge3\) the general smooth curve has Clifford index
+\(\lfloor(g-1)/2\rfloor\) in every characteristic. Put \(a=h^0(L)\) and
+\(b=h^0(\omega_C L^{-1})\) for a contributing line bundle, so \(a,b\ge2\).
+By Riemann--Roch its Clifford value is \(g+1-a-b\). Thus the lower
+bound asks exactly for
+\[
+       a+b\le \lfloor g/2\rfloor+2,
+       \qquad\text{equivalently}\qquad 2(a+b)-4\le g .
+\]
+In particular the required bound is \(a+b\le k+2\) for \(g=2k+1\).
+In Section~\ref{sec:clifford} we prove \(ab\le g\) by counting zeros on
+the normalization of the test curve. This suffices since
+\(ab-2(a+b)+4=(a-2)(b-2)\ge0\). We also obtain the opposite bound
+by smoothing a pencil of degree \(\lfloor(g+3)/2\rfloor\), with the
+usual convention in genus three.
 
 \begin{corollary}\label{thm:2}
 For every prime \(p\), the generic prediction holds for \(3\le g\le2p+2\)
@@ -169,7 +176,10 @@ characteristic-zero comparison of divisors in
 Our test curve comes from Fedorchuk's dilation of a nodal projective
 line \cite[\S\S4--5]{Fe}, building on Park's secant construction
 \cite[\S3]{P}. Fedorchuk proves Green vanishing there in characteristic
-zero. We compare the linear strand with an explicit kernel over the
+zero and treats the Gieseker--Petri theorem in arbitrary
+characteristic \cite[Theorem~1.1]{Fe}. Our numerical bound on linear
+series follows independently from a determinant of consecutive
+evaluations. We compare the linear strand with an explicit kernel over the
 residue field and over every truncated unramified valuation ring.
 The distinction between models matters even for generic vanishing.
 At \(g=2p^a+1\) with \(a\ge2\) the tangent surface has an extra
@@ -557,6 +567,8 @@ This proves \eqref{eq:12}.
 
 \section{The nodal test curve and the missing pencils}
 
+\subsection{Dilation and the canonical section}
+
 Choose a scalar \(\rho\) of order greater than \(\max(2,\lceil g/2\rceil)\) and
 distinct nonzero points \(b_j,\rho b_j\) for \(1\le j\le g\), with all \(2g\) entries
 distinct. Identify \(b_j\sim a_j=\rho b_j\) on a projective line. Call the resulting
@@ -566,11 +578,27 @@ integral nodal genus \(g\) curve \(X\). In \eqref{eq:12} use
 \]
 It is a smooth conic since \(1+\rho\ne0\). The cover \(Z\) is the union of the two
 graphs \(y=\rho x,\ y=\rho^{-1}x\). Under \eqref{eq:11} restriction sends \(x^i\wedge
-x^j\) to \((\rho^j-\rho^i)z^{i+j-1}/(\rho-1)\). In degree
-\(d<\operatorname{ord}(\rho)\) its kernel contains no nonzero decomposable element.
-Indeed reduce a basis of a putative pencil to distinct leading degrees \(i<j\). The
-leading coefficient after restriction is a product of two nonzero leading coefficients
-and \((\rho^j-\rho^i)/(\rho-1)\). This proves the base-point-free hypothesis of
+x^j\) to \((\rho^j-\rho^i)z^{i+j-1}/(\rho-1)\).
+
+We record the same calculation for any number of sections. Given an
+\(a\)-plane \(\Lambda\subset P_d\) with basis \(f_1,\ldots,f_a\), put
+\[
+  \mathcal W_\rho(\Lambda)(z)=z^{-\binom a2}
+       \det\big(f_j(\rho^i z)\big)_{0\le i<a,\,1\le j\le a},
+\]
+defined up to a nonzero scalar. For \(d<\operatorname{ord}(\rho)\)
+this is a nonzero polynomial of degree at most \(a(d-a+1)\).
+Indeed, on expanding in monomials only distinct exponents contribute.
+Their sum lies between \(\binom a2\) and \(ad-\binom a2\).
+Choose a basis with distinct leading degrees \(m_1<\cdots<m_a\).
+The top coefficient is the product of the leading coefficients times
+the Vandermonde determinant in \(\rho^{m_1},\ldots,\rho^{m_a}\), which
+is nonzero in every characteristic.
+
+For \(a=2\), \(\mathcal W_\rho(\Lambda)/(\rho-1)\) is the restriction in
+\eqref{eq:11} applied to \(f_1\wedge f_2\). Thus the kernel contains
+no nonzero decomposable element for \(d<\operatorname{ord}(\rho)\).
+This proves the base-point-free hypothesis of
 Theorem~\ref{thm:3} when \(g=2q+3\) and \(d=q+2\). Indeed for \(i=k\)
 the parameters in Proposition~\ref{thm:5} are then \(e=q\),
 \(\dim U=q+3\) and \(\dim W_{B_\rho}=2q+3\).
@@ -614,48 +642,173 @@ monic polynomial remains a nonzero divisor there. Applying \eqref{eq:12} to the
 image algebra over that ring gives the comparison at every precision.
 \end{proof}
 
-We next control pencils in a smoothing. Twisting on a resolution can
-remove a gluing condition at a node. Each condition lost costs one unit
-of degree on the normalization. For the dilation pairs this leaves too
-many roots for a nonzero divided difference.
+\subsection{Limits of linear series}
+
+Releasing a node in a smoothing costs one unit of degree on the
+normalization. For \(a\) sections this lowers the degree bound on the
+determinant by \(a\), but removes only \(a-1\) prescribed zeros.
 
 \begin{lemma}\label{thm:7}
-For \(g=2q+3\), \(X\) cannot be the special fiber of a family with geometrically
-smooth generic fiber carrying a pencil of degree \(\le q+2\), even in mixed
-characteristic.
+Let \(C=X\) or let \(C\) be a smooth curve specializing to \(X\).
+If \(C\) has a line bundle of degree \(\delta<\operatorname{ord}(\rho)\)
+with at least \(a\ge2\) independent sections, then
+\[
+                         a(g-\delta+a-1)\le g .
+\]
+In particular, for \(g=2q+3\), \(X\) cannot be the special fiber of a
+family with geometrically smooth generic fiber carrying a pencil of
+degree \(\le q+2\), even in mixed characteristic.
 \end{lemma}
 
 \begin{proof}
-Suppose such a smoothing exists over a discrete valuation ring.
-After a finite extension we may assume the pencil and its line bundle
-are defined over the fraction field, and the nodes and branches split. Resolve the
-equations \(uv=\pi^{e_j}\), where \(\pi\) is a uniformizer, by the usual chains of
-\(e_j-1\) rational curves. Extend the line bundle by the closure of a divisor on the
-regular surface. Twisting by vertical chain components makes the degrees on each chain
-either all zero or zero except for a single entry equal to one. Indeed their intersection matrix has
-diagonal \(-2\), adjacent entries \(1\) and absolute determinant \(e_j\)
+\emph{Specialization.} This step works for any integral nodal special
+fiber. For fixed \(\delta\ge0\) and \(a\) the existence of such a bundle on a
+smooth curve is a closed condition on smooth moduli. Indeed the bundle
+is \(\mathcal O(E)\) for an effective divisor \(E\). Apply semicontinuity
+on the relative product of \(\delta\) copies of the universal smooth
+curve, taking \(E\) to be the sum of the ordered points, and use
+properness of the product over the base.
+
+For a specialization from this locus, take a discrete valuation ring
+by the local blowup argument of Section~5 applied to a component of
+its closure through the special point. After completion and finite
+extension we may assume that a bundle \(L\) and \(a\) independent sections
+are defined over the fraction field, and that the nodes and branches
+split. At a node of thickness \(e\) the completed local equation is
+\(uv=\pi^e\), with \(\pi\) a uniformizer. For \(e\ge2\) blowing up
+the closed point gives two
+regular end charts with \(\pi=ut\) or \(\pi=vt'\), and a middle chart
+\(u'v'=\pi^{e-2}\). The exceptional curve is a smooth conic for \(e=2\)
+and two lines for \(e>2\). Iteration gives a regular surface with a
+reduced chain of \(e-1\) rational curves at the node.
+
+Extend \(L\) by taking the closure of a divisor. Twisting by vertical
+chain components makes the degrees on each chain either all zero or
+zero except for a single entry equal to one. Indeed, since the full
+fiber is principal, the intersection matrix of a chain has
+diagonal \(-2\), adjacent entries \(1\) and absolute determinant \(e\)
 by the tridiagonal determinant recurrence. The map
-\((d_l)\mapsto\sum_l l\,d_l\bmod e_j\) annihilates the columns and is
-surjective, so it identifies the cokernel with \(\mathbb Z/e_j\).
-The zero vector and the unit vectors give all residue classes. Distinct chains are disjoint. A
-node of thickness one already enforces gluing.
+\((d_l)\mapsto\sum_l l\,d_l\bmod e\) annihilates the columns and is
+surjective, so it identifies the cokernel with \(\mathbb Z/e\).
+The zero vector and the unit vectors give all residue classes. Distinct
+chains are disjoint. A node of thickness one already enforces gluing.
 
 On a degree-zero chain the endpoints are related by a nonzero gluing scalar. On a
 chain of total degree one, the section on the unique degree-one component is
 determined by arbitrary values at its two ends. All other components transmit these
-values by scalars. In both cases restriction to the original component is injective on
-global sections. By semicontinuity there are therefore two independent sections on the
-partial normalization retaining the degree-zero gluings, of degree at most \(q+2-s\),
-where \(s\) nodes have been released. This description also applies to an arbitrary
-integral nodal special fiber with its own normalization.
+values by scalars. In both cases restriction to the strict transform
+of the original component is injective on global sections. Glue its
+fibers across each degree-zero chain by the indicated scalar. If \(s\)
+chains have degree one, this gives a bundle on the partial normalization
+releasing precisely those \(s\) nodes. Its degree is \(d=\delta-s\) by
+constancy of total degree, and it has at least \(a\) independent sections
+by semicontinuity. For a bundle on the special fiber itself take \(s=0\).
 
-For \(X\) these sections give independent polynomials \(f,l\) of degree at most
-\(q+2-s\). The divided difference in \eqref{eq:11} at \(z,\rho z\) has degree at most
-\(2(q+2-s)-2\), by cancellation of the equal top powers. It vanishes at all \(g-s\)
-retained \(b_j\), even if both sections vanish at one end of a pair, and
-\(g-s=2q+3-s>2q+2-2s\). It must vanish identically, contrary to the leading-degree
-argument. If the degree is below one there cannot even be two independent sections.
+\emph{Counting zeros.} Pullback to \(\mathbb P^1\) gives
+\(a-1\le d=\delta-s<\operatorname{ord}(\rho)\). Choose \(a\) independent
+sections \(F=(f_1,\ldots,f_a)\) from the partial normalization and write
+\(\Lambda\subset P_d\) for their span. At each retained pair there is a scalar
+\(\lambda_j\ne0\) such that \(F(\rho b_j)=\lambda_j F(b_j)\), also
+when both rows vanish. Write \(J\) for the retained indices. Interpolate
+a polynomial \(c\) with \(c(b_j)=\lambda_j\) for \(j\in J\), taking
+\(c=0\) if \(J\) is empty. In the determinant defining
+\(\mathcal W_\rho(\Lambda)\), perform the row operations from bottom to top
+\[
+       R_{i+1}\longleftarrow R_{i+1}-c(\rho^i z)R_i,
+       \qquad R_i=F(\rho^i z),\quad i=a-2,\ldots,0 .
+\]
+For each \(j\in J\) the new row \(i+1\) vanishes at \(z=\rho^{-i}b_j\),
+so we can factor \(\prod_{j\in J}(\rho^i z-b_j)\) from that row.
+The product of all these factors divides \(\mathcal W_\rho(\Lambda)\)
+since all \(b_j\ne0\). This counts zeros with multiplicity even when
+different rows give the same root.
+Consequently
+\[
+ (a-1)(g-s)\le a(\delta-s-a+1),
+ \qquad\text{or equivalently}\qquad
+ a(g-\delta+a-1)\le g-s .
+\]
+For \(g=2q+3\) and a pencil with \(\delta\le q+2\), the order hypothesis
+holds by the choice of \(\rho\). The nonzero divided difference would
+have at least \(g-s\) zeros and degree at most \(2(q+2-s)-2<g-s\).
 \end{proof}
+
+\subsection{The Clifford index in both parities}\label{sec:clifford}
+
+Fix \(g\ge3\) and an algebraically closed field. For this subsection
+alone take \(\rho\) of order greater than \(g\), for instance a primitive
+root of prime order greater than both \(g\) and the characteristic. We use a
+smoothing of \(X\) whose generic fiber represents the generic point of
+\(\mathcal M_g\) over this field. Indeed, by the moduli facts recalled in
+Section~5, a regular \'etale chart of the stable-curve stack at \(X\)
+dominates the irreducible moduli stack. Blow up a closed point above
+\(X\) and take the discrete valuation ring at the generic point of the
+exceptional divisor.
+
+For a contributing bundle on the smooth geometric generic fiber,
+exchange \(L\) and \(\omega L^{-1}\) if necessary to have
+\(\delta=\deg L\le g-1\). With \(a=h^0(L)\), Riemann--Roch gives
+\(b=h^0(\omega L^{-1})=g-\delta+a-1\). Lemma~\ref{thm:7} gives
+\(ab\le g\). A single dense open suffices for all such bundles. The
+closed loci in the proof of the lemma with \(a(g-\delta+a-1)>g\)
+miss the generic point, and only finitely many need be removed since
+\(0\le\delta\le g-1\) and \(a\le\delta+1\).
+
+\emph{The opposite bound.} The same determinant for two sections
+produces pencils at the first possible degree. Set
+\[
+   m=\lfloor(g+3)/2\rfloor,\qquad \epsilon=2m-2-g\in\{0,1\}.
+\]
+On the Grassmannian of two-planes in \(P_m\) the map
+\[
+   \Lambda\longmapsto [\mathcal W_\rho(\Lambda)]
+                \in\mathbb P_{\mathrm{lines}}(P_{2m-2})
+\]
+is given by linear forms in the Pl\"ucker coordinates without a common
+zero. The pullback of \(\mathcal O(1)\) is the ample Pl\"ucker bundle,
+so no fiber contains a curve. The map is therefore finite and, since
+both dimensions are \(2m-2\), surjective. Thus the locus
+\(\Sigma\) where the form vanishes at all \(b_j\) has dimension
+\(\epsilon\), being the inverse image of a linear space of that dimension.
+Every pencil of degree \(m\) on \(X\) pulls back to a plane in \(\Sigma\).
+In particular no such line bundle can have three independent sections,
+as their two-planes alone would give a surface in \(\Sigma\).
+
+Choose a form with roots precisely the \(b_j\) and, if \(\epsilon=1\),
+one additional general root. Take a plane above it. A base point at \(b_j\)
+would force a root at \(\rho^{-1}b_j\), and a base point at \(\rho b_j\)
+would force one at \(\rho b_j\). Both are excluded by disjointness of
+the pairs and the choice of the extra root. Hence the two evaluations
+at each pair are nonzero and proportional. Their ratios glue
+\(\mathcal O_{\mathbb P^1}(m)\) to a bundle on \(X\) with this pencil.
+Since each node excludes just one member, we can choose a divisor \(E\)
+in the smooth locus with \(h^0(\mathcal O_X(E))=2\).
+
+To see that the pencil deforms, order the points of \(E\) and vary them
+in the relative smooth locus of the smoothing, allowing repetitions.
+This parameter space is regular of dimension \(m+1\) at the chosen
+point. The varying sum \(E'\) is finite flat of degree \(m\), even on
+the diagonals, by adding the graphs one at a time. Thus evaluation of
+the relative dualizing sheaf along \(E'\) is a map of bundles of ranks
+\(g\) and \(m\) by duality and base change. On each fiber Riemann--Roch gives
+\[
+       h^0(\mathcal O(E'))=m+1-\operatorname{rank}(\mathrm{ev}_{E'}).
+\]
+The rank is \(m-1\) at \(E\). After splitting off an invertible block of
+this size, the \(g-m+1\) remaining entries cut out the locus of rank at
+most \(m-1\). Its local dimension is at least \(2m-g=\epsilon+2\).
+On the special fiber every such divisor pulls back to the zero divisor
+of a member of a plane in \(\Sigma\). The pairs of a plane and a member
+form a \(\mathbb P^1\)-bundle over \(\Sigma\), and each divisor has finitely many
+orderings. Thus the special fiber has dimension at most \(\epsilon+1\).
+A component through \(E\) must dominate the base. This proves existence
+on the geometric generic fiber, hence on every smooth curve by the
+closedness in the proof of Lemma~\ref{thm:7}.
+
+For \(g\ge4\) the pencil has at least \(g+1-m\ge2\) residual sections,
+giving Clifford index at most \(m-2=\lfloor(g-1)/2\rfloor\). In genus
+three \(ab\le3\) excludes any contributing bundle on the general curve,
+whose Clifford index is then one by convention.
 
 \section{The vertical divisor}
 

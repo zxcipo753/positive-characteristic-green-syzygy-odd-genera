@@ -2,8 +2,8 @@
   "title": "The arithmetic of the middle canonical syzygy in odd genus",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-28",
-  "version": "1.0.1",
+  "publication_date": "2026-12-30",
+  "version": "1.1.0",
   "language": "eng",
   "creators": [
     {
@@ -17,14 +17,14 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Let g = 2k + 1 be an odd genus at least five and let p be a prime. We determine the support of the middle linear Koszul group of smooth canonical curves in characteristic p. If the prime-to-p part of k is less than p, this support consists precisely of curves carrying a pencil of degree at most k + 1. Otherwise the group is nonzero on every smooth curve of genus g. The first genus of generic failure is 2p + 3.</p><p>We compute the vertical multiplicity of the syzygy divisor using an integral determinant on a Grassmannian. A rational nodal curve realizes the relevant kernel, and specialization of pencils excludes every horizontal component through that point. The argument also gives sufficient vanishing criteria in even genus and for curves satisfying linear growth.</p><p>Version 1.0.1 adds a partial Stage-1 Lean 4 companion archive (<code>gm039-syzygy-lean4-v101.tar.gz</code>, 88 audited unconditional arithmetic, Smith, Koszul, nodal, chain, ribbon, strand, and no-limit root declarations verified across four independent kernel gates without custom axioms; note that <code>flag_split</code> holds for arbitrary families while <code>evaluate_flag</code> assumes <code>FlagEuler</code>, and the algebraic-geometric transfer remains outside the Lean kernel).</p>",
+  "description": "<p>Let g = 2k + 1 be an odd genus at least five and let p be a prime. We determine the support of the middle linear Koszul group of smooth canonical curves in characteristic p. If the prime-to-p part of k is less than p, this support consists precisely of curves carrying a pencil of degree at most k + 1. Otherwise the group is nonzero on every smooth curve of genus g. The first genus of generic nonvanishing is 2p + 3.</p><p>We compute the vertical multiplicity of the syzygy divisor using an integral determinant on a Grassmannian. A rational nodal curve realizes the relevant kernel, and specialization of pencils excludes every horizontal component through that point. The argument also gives sufficient vanishing criteria in even genus and for curves satisfying linear growth.</p><p>Version 1.1.0 proves the numerical bound for linear series by counting zeros of a determinant on the normalization of the nodal curve. Smoothing a pencil on the same curve gives the complementary bound on the Clifford index in both parities and every characteristic.</p>",
   "keywords": [
     "Green's conjecture",
     "canonical syzygies",
     "Koszul cohomology",
     "positive characteristic",
     "moduli of curves",
-    "Lean 4"
+    "Clifford index"
   ],
   "related_identifiers": [
     {
