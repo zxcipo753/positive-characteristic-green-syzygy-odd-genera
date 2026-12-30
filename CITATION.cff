@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying paper when using these calculations."
 type: software
 title: "The arithmetic of the middle canonical syzygy in odd genus"
-version: "1.2.0"
-date-released: "2026-12-30"
+version: "1.2.1"
+date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/positive-characteristic-green-syzygy-odd-genera"
 authors:
   - family-names: Wu
